@@ -306,6 +306,12 @@ html.snowy .site-header{background:rgba(11,27,48,.9)}
 .flake{position:fixed;top:0;left:0;z-index:9999;pointer-events:none;color:#fff;line-height:1;text-shadow:0 0 6px rgba(180,220,255,.8)}
 html.light .flake{color:#4a9be8;text-shadow:none}
 </style>
+<style>
+.flake.ice{border-radius:4px;background:linear-gradient(135deg,#fff,#aee0ff 45%,#5aa8f0);border:1px solid rgba(255,255,255,.85);box-shadow:0 0 8px rgba(150,210,255,.8);opacity:.9}
+html.light .flake.ice{filter:invert(1) hue-rotate(180deg)}
+#bolt{position:fixed;inset:0;z-index:9998;pointer-events:none;opacity:0;background:rgba(200,225,255,.35)}
+#bolt svg{position:absolute;top:0;height:65%;width:120px;fill:#fff;filter:drop-shadow(0 0 12px #8cc8ff)}
+</style>
 </head>
 <body>
 
@@ -329,7 +335,7 @@ html.light .flake{color:#4a9be8;text-shadow:none}
         <a href="#apply" class="btn btn-y btn-sm">قدّم كمندوب</a>
       </div>
 
-      <div class="themes" role="group" aria-label="شكل الصفحة"><button type="button" data-th="dark" aria-label="سوداء">🌙</button><button type="button" data-th="light" aria-label="بيضاء">☀️</button><button type="button" data-th="snowy" aria-label="ثلجية">❄️</button></div>
+      <div class="themes" role="group" aria-label="شكل الصفحة"><button type="button" data-th="dark" aria-label="سوداء">🌙</button><button type="button" data-th="light" aria-label="بيضاء">☀️</button><button type="button" data-th="snowy" aria-label="عاصفة ثلجية">⛈️</button></div>
       <button type="button" class="menu-btn" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobileNav">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
@@ -956,7 +962,7 @@ html.light .flake{color:#4a9be8;text-shadow:none}
         <a href="#apps">التطبيقات</a>
         <a href="#contact">تواصل معنا</a>
       </div>
-      <div class="muted" style="font-size:.84rem">© <span id="year">2026</span> DROO Delivery — جميع الحقوق محفوظة</div>
+      <div class="muted" style="font-size:.84rem">© <span id="year">2027</span> DROO Delivery — جميع الحقوق محفوظة</div>
     </div>
   </footer>
 
@@ -1068,7 +1074,7 @@ html.light .flake{color:#4a9be8;text-shadow:none}
     };
     /* ===================================================================== */
 
-    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('year').textContent = '2027';
 
     // Logo SVG مطابق للشعار الجديد (DROO بتدرج أبيض وذهبي 3D + 3 خطوط سرعة يسار D + شريط DELIVERY بالخطوط الجانبية بالداخل)
     function logoSVG(idx){
@@ -1810,9 +1816,21 @@ html.light .flake{color:#4a9be8;text-shadow:none}
   </script>
 <script>
 (function(){
-var root=document.documentElement,btns=document.querySelectorAll('.themes button'),loop;
+var root=document.documentElement,btns=document.querySelectorAll('.themes button'),loop,storm,ac,user=false;
+var bolt=document.createElement('div');bolt.id='bolt';bolt.innerHTML='<svg viewBox="0 0 60 200" preserveAspectRatio="none"><path d="M34 0L8 92H28L14 200L54 72H32L50 0Z"/></svg>';document.body.appendChild(bolt);
+function strike(){
+ if(document.hidden)return;
+ bolt.firstChild.style.left=(5+Math.random()*65)+'%';
+ bolt.animate([{opacity:0},{opacity:1,offset:.1},{opacity:.2,offset:.35},{opacity:.8,offset:.5},{opacity:0}],{duration:700});
+ if(!ac||ac.state!=='running')return;
+ var n=ac.sampleRate*2.5,buf=ac.createBuffer(1,n,ac.sampleRate),d=buf.getChannelData(0),last=0;
+ for(var i=0;i<n;i++){last=(last+.02*(Math.random()*2-1))/1.02;d[i]=last*3.5*Math.pow(1-i/n,2);}
+ var src=ac.createBufferSource(),g=ac.createGain(),lp=ac.createBiquadFilter();src.buffer=buf;lp.type='lowpass';lp.frequency.value=500;g.gain.value=.9;
+ src.connect(lp);lp.connect(g);g.connect(ac.destination);src.start(ac.currentTime+.25);
+}
+function wake(){user=true;var C=window.AudioContext||window.webkitAudioContext;if(C){ac=ac||new C();if(ac.state!=='running')ac.resume();}}
 function flake(x,y,dy,ms){
- var f=document.createElement('span');f.className='flake';f.textContent='❄';f.style.fontSize=(10+Math.random()*16)+'px';document.body.appendChild(f);
+ var f=document.createElement('span');f.className='flake';var w=9+Math.random()*14;f.className='flake ice';f.style.width=w+'px';f.style.height=w*(.8+Math.random()*.5)+'px';document.body.appendChild(f);
  var dx=(Math.random()-.5)*120;
  var a=f.animate([{transform:'translate('+x+'px,'+y+'px)',opacity:1},{transform:'translate('+(x+dx)+'px,'+(y+dy)+'px) rotate(360deg)',opacity:0}],{duration:ms,easing:'ease-in'});
  a.onfinish=function(){f.remove()};
@@ -1821,10 +1839,11 @@ function set(t){
  root.classList.remove('light','snowy');if(t!=='dark')root.classList.add(t);
  btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.th===t)});
  clearInterval(loop);
- if(t==='snowy')loop=setInterval(function(){flake(Math.random()*(innerWidth-30),-20,innerHeight,5000)},220);
+ clearInterval(storm);
+ if(t==='snowy'){loop=setInterval(function(){flake(Math.random()*(innerWidth-30),-30,innerHeight,3200)},220);storm=setInterval(strike,7000);if(user)strike();}
  try{localStorage.setItem('drooTheme',t)}catch(e){}
 }
-btns.forEach(function(b){b.onclick=function(){set(b.dataset.th)}});
+btns.forEach(function(b){b.onclick=function(){wake();set(b.dataset.th)}});
 document.addEventListener('click',function(e){
  if(!e.clientX&&!e.clientY)return;
  if(document.querySelectorAll('.flake').length>120)return;
