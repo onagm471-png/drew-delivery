@@ -335,6 +335,7 @@ html.light .flake.ice{filter:invert(1) hue-rotate(180deg)}
         <a href="#apply" class="btn btn-y btn-sm">قدّم كمندوب</a>
       </div>
 
+      <button type="button" id="songBtn" aria-label="تشغيل أو إيقاف الأغنية" style="width:34px;height:34px;flex:none;border-radius:50%;border:0;background:#FFD400;cursor:pointer;font-size:1rem;padding:0">🔇</button>
       <div class="themes" role="group" aria-label="شكل الصفحة"><button type="button" data-th="dark" aria-label="سوداء">🌙</button><button type="button" data-th="light" aria-label="بيضاء">☀️</button><button type="button" data-th="snowy" aria-label="عاصفة ثلجية">⛈️</button></div>
       <button type="button" class="menu-btn" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobileNav">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -418,6 +419,79 @@ html.light .flake.ice{filter:invert(1) hue-rotate(180deg)}
 <iframe title="فيديو DROO Delivery" src="https://www.tiktok.com/player/v1/7713356614832540948?autoplay=1&loop=1&rel=0" loading="lazy" allow="autoplay; fullscreen; encrypted-media" allowfullscreen style="display:block;margin:24px auto 0;width:100%;max-width:340px;aspect-ratio:9/16;border:0;border-radius:22px;background:#000"></iframe>
 <p class="muted"><a class="y" href="https://www.tiktok.com/@droo.delivery/video/7713356614832540948" target="_blank" rel="noopener">شوف الفيديو على تيك توك</a></p>
 </div>
+</section>
+<section class="sec center" id="areas">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<div class="container">
+<h2 class="sec-title">مناطق <span class="y">شغلنا</span></h2>
+<style>
+#mapWrap{height:400px;margin-top:24px;position:relative;perspective:900px}
+#mapWrap.d3 #drooMap{transform:rotateX(38deg) scale(.96)}
+.rider{font-size:28px;line-height:1;filter:drop-shadow(0 8px 4px rgba(0,0,0,.45))}
+#mapInfo,#mapBack,#talker{position:absolute;z-index:5}
+#mapInfo{top:8px;right:8px;background:#13161c;color:#fff;border-radius:12px;padding:6px 12px;font-weight:800;font-size:.82rem}
+#mapBack{top:8px;left:8px;background:#FFD400;color:#000;border:0;border-radius:12px;padding:8px 12px;font-weight:900;cursor:pointer}
+#talker{bottom:6px;right:6px;left:6px;display:flex;align-items:flex-end;gap:8px;pointer-events:none}
+#talker b{font-size:64px;line-height:1;animation:bob .5s infinite alternate}
+#talker span{background:#FFD400;color:#000;border-radius:18px 18px 4px 18px;padding:10px 14px;font-weight:900;font-size:.9rem}
+@keyframes bob{to{transform:translateY(-8px)}}
+#mapWrap [hidden]{display:none !important}
+</style>
+<div id="mapWrap"><div id="drooMap" style="transition:transform .9s;border-radius:22px;border:1.5px solid rgba(255,212,0,.45);position:relative;height:100%;z-index:0;isolation:isolate;direction:ltr;overflow:hidden"></div>
+<div id="mapInfo" hidden></div><button type="button" id="mapBack" hidden>↩ كل المناطق</button>
+<div id="talker" hidden><b>🛵</b><span>أنا مندوب DROO 👋 لو عايز مندوب اطلبني من أبلكيشن DROO</span></div>
+</div>
+<p class="muted">المعادي • زهراء المعادي • شبين الكوم • قويسنا • بنها • أكتوبر الجديدة • العاصمة الإدارية • دمياط الجديدة</p>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function(){
+var el=document.getElementById('drooMap');
+if(!window.L){el.style.display='none';return;}
+var A=[['المعادي',29.960,31.257],['زهراء المعادي',29.966,31.314],['شبين الكوم',30.555,31.009],['قويسنا',30.565,31.150],['بنها',30.466,31.185],['أكتوبر الجديدة',29.850,30.880],['العاصمة الإدارية',30.019,31.740],['دمياط الجديدة',31.435,31.680]];
+var m=L.map(el,{scrollWheelZoom:false});
+var wrap=document.getElementById('mapWrap'),info=document.getElementById('mapInfo'),back=document.getElementById('mapBack'),talker=document.getElementById('talker');
+var riders=[],loop,hide,zoomed=false;
+function clear(){clearInterval(loop);riders.forEach(function(r){m.removeLayer(r.mk)});riders=[];}
+var voice=new Audio();voice.preload='auto';
+voice.onerror=function(){if(voice.src.slice(-3)==='mp3')voice.src='mandoub.m4a';};
+voice.src='mandoub.mp3';
+function tts(){
+ if(!window.speechSynthesis)return;speechSynthesis.cancel();
+ var u=new SpeechSynthesisUtterance('لو عايز مندوب اطلبني من أبلكيشن درو');u.lang='ar-EG';
+ var v=speechSynthesis.getVoices().filter(function(x){return /^ar/i.test(x.lang)})[0];if(v)u.voice=v;
+ u.rate=.9;speechSynthesis.speak(u);
+}
+function say(){
+ talker.hidden=false;clearTimeout(hide);hide=setTimeout(function(){talker.hidden=true},6000);
+ if(window.drooSong){drooSong.volume=.12;setTimeout(function(){drooSong.volume=.6},5000);}
+ voice.currentTime=0;
+ var p=voice.play();if(p)p.catch(tts);
+}
+function open(a){
+ clear();zoomed=true;talker.hidden=true;back.hidden=false;info.hidden=false;
+ var c=[a[1],a[2]],n=3+Math.floor(Math.random()*7);
+ info.innerHTML=a[0]+'<br>محاكاة توضيحية: '+n+' مندوبين';
+ wrap.classList.add('d3');m.flyTo(c,15,{duration:1.6});
+ function near(){return [c[0]+(Math.random()-.5)*.011,c[1]+(Math.random()-.5)*.011]}
+ for(var i=0;i<n;i++){
+  var p=near();
+  var mk=L.marker(p,{icon:L.divIcon({className:'rider',html:i%3?'🛵':'🛵📦',iconSize:[30,30]})}).addTo(m).on('click',say);
+  riders.push({mk:mk,p:p,to:near()});
+ }
+ loop=setInterval(function(){riders.forEach(function(r){
+  var x=r.to[0]-r.p[0],y=r.to[1]-r.p[1],d=Math.sqrt(x*x+y*y);
+  if(d<.0002){r.to=near();return;}
+  r.p=[r.p[0]+x/d*.00012,r.p[1]+y/d*.00012];r.mk.setLatLng(r.p);
+ })},100);
+}
+m.on('click',function(){if(zoomed)say()});
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap'}).addTo(m);
+A.forEach(function(a){L.circleMarker([a[1],a[2]],{radius:9,color:'#08090b',weight:2,fillColor:'#FFD400',fillOpacity:1}).bindTooltip(a[0],{direction:'top'}).on('click',function(){open(a)}).addTo(m);});
+function all(){clear();zoomed=false;wrap.classList.remove('d3');back.hidden=info.hidden=talker.hidden=true;m.fitBounds(A.map(function(a){return [a[1],a[2]]}),{padding:[30,30]});}
+back.onclick=all;all();
+})();
+</script>
 </section>
 
 <section class="sec sec-alt" id="about">
@@ -1851,6 +1925,23 @@ document.addEventListener('click',function(e){
 },true);
 var t='dark';try{t=localStorage.getItem('drooTheme')||'dark'}catch(e){}
 set(['dark','light','snowy'].indexOf(t)<0?'dark':t);
+})();
+</script>
+<script>
+(function(){
+var a=new Audio('song.mp3'),b=document.getElementById('songBtn'),off=false;a.loop=true;a.volume=.6;
+window.drooSong=a;
+try{off=!!localStorage.getItem('drooMute')}catch(e){}
+function play(){if(!off)a.play().catch(function(){})}
+function first(e){if(e.target!==b)play();}
+play();
+['click','touchend','keydown'].forEach(function(ev){document.addEventListener(ev,function h(e){first(e);document.removeEventListener(ev,h,true)},true)});
+function save(){try{localStorage.setItem('drooMute',off?'1':'')}catch(e){}}
+try{off=!!localStorage.getItem('drooMute')}catch(e){}
+if(off)a.pause();
+a.onplaying=function(){b.textContent='🔊'};a.onpause=function(){b.textContent='🔇'};
+b.onclick=function(){if(a.paused){off=false;play()}else{off=true;a.pause()}save()};
+document.addEventListener('visibilitychange',function(){if(document.hidden)a.pause();else play()});
 })();
 </script>
 </body>
