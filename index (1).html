@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DROO Delivery | مندوبك أقرب… وتشغيلك أسهل</title>
+  <meta name="description" content="DROO Delivery — حلول توصيل مرنة للأعمال. نوفر للمطاعم والصيدليات والبراندات الناشئة مناديب توصيل عند الحاجة من خلال تطبيق إلكتروني، ونوفر للمناديب فرص شغل توصيل في الزون اللي حافظينه.">
+  <meta name="theme-color" content="#08090b">
+  <meta property="og:title" content="DROO Delivery — مندوبك أقرب… وتشغيلك أسهل">
+  <meta property="og:description" content="قدّم كمندوب توصيل مع DROO Delivery، أو اطلب مندوب لمطعمك أو براندك الناشئ من خلال التطبيق.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    :root{
+      --bg:#08090b;--bg2:#0e1014;--card:#15181e;--card2:#1b1f27;--line:rgba(255,255,255,.1);
+      --y:#FFD400;--y2:#FFC400;--txt:#f6f6f4;--muted:#a7adb8;--green:#34d399;--red:#fb7185;
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:92px}
+    body{margin:0;background:var(--bg);color:var(--txt);font-family:'Cairo',Tahoma,sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    img{max-width:100%;display:block}
+    a{text-decoration:none;color:inherit}
+    button{font-family:inherit}
+    .hidden{display:none !important}
+    .container{width:min(1180px,92%);margin-inline:auto}
+    .y{color:var(--y)}
+    .muted{color:var(--muted)}
+    .sec{padding:92px 0;position:relative}
+    .sec-alt{background:var(--bg2)}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--y);font-weight:800;font-size:.92rem;letter-spacing:.2px;margin-bottom:10px}
+    .eyebrow::before{content:"";width:22px;height:3px;border-radius:9px;background:var(--y)}
+    .sec-title{font-size:clamp(1.8rem,3.8vw,2.7rem);font-weight:900;line-height:1.35;margin:0 0 14px}
+    .sec-line{width:74px;height:5px;background:var(--y);border-radius:20px;margin-top:14px}
+    .center{text-align:center}
+    .center .eyebrow{justify-content:center}
+    .center .eyebrow::before{display:none}
+    .center .sec-line{margin-inline:auto}
+    .sec-sub{color:var(--muted);max-width:720px;margin:16px auto 0;font-size:1.06rem}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 26px;border-radius:14px;font-weight:800;font-size:1rem;border:1.5px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s;line-height:1.4}
+    .btn-y{background:var(--y);color:#090a0c;box-shadow:0 14px 34px -14px rgba(255,212,0,.55)}
+    .btn-y:hover{background:#ffe033;transform:translateY(-2px)}
+    .btn-outline{border-color:rgba(255,212,0,.55);color:var(--y);background:rgba(255,212,0,.05)}
+    .btn-outline:hover{background:rgba(255,212,0,.14);border-color:var(--y)}
+    .btn-dark{background:#14161b;color:#fff;border-color:rgba(255,255,255,.16)}
+    .btn-dark:hover{border-color:var(--y);color:var(--y)}
+    .btn-sm{padding:9px 16px;font-size:.88rem;border-radius:11px}
+    .btn[disabled]{opacity:.6;cursor:not-allowed;transform:none}
+
+    /* Header */
+    .site-header{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(8,9,11,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+    .header-in{display:flex;align-items:center;justify-content:space-between;gap:18px;height:78px}
+    .brand{display:flex;align-items:center;gap:10px;flex-shrink:0;width:176px}
+    .brand-svg{width:100%;height:auto;display:block;direction:ltr}
+    .brand-img{width:100%;height:auto;display:block;mix-blend-mode:lighten;filter:contrast(1.06)}
+    .main-nav{display:flex;align-items:center;gap:22px}
+    .main-nav a{font-size:.92rem;font-weight:700;color:#d8dbe2;transition:color .2s;padding:6px 0}
+    .main-nav a:hover,.main-nav a.active{color:var(--y)}
+    .header-cta{display:flex;align-items:center;gap:10px}
+    .menu-btn{display:none;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,212,0,.4);background:transparent;color:var(--y);align-items:center;justify-content:center;cursor:pointer}
+    .mobile-nav{display:none;border-top:1px solid var(--line);background:#0c0d10;padding:14px 4% 20px}
+    .mobile-nav.open{display:block}
+    .mobile-nav a{display:block;padding:11px 8px;font-weight:700;border-bottom:1px solid rgba(255,255,255,.05)}
+    .mobile-nav .m-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+
+    /* Hero */
+    .hero{padding:150px 0 76px;background:
+      radial-gradient(900px 520px at 86% 15%,rgba(255,212,0,.15),transparent 65%),
+      radial-gradient(700px 500px at 5% 85%,rgba(255,212,0,.07),transparent 65%),var(--bg);position:relative;overflow:hidden}
+    .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(circle at 60% 40%,#000 20%,transparent 75%);pointer-events:none}
+    .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:48px;align-items:center;position:relative}
+    .badge-pill{display:inline-flex;align-items:center;gap:9px;background:rgba(255,212,0,.1);border:1px solid rgba(255,212,0,.35);color:var(--y);padding:6px 15px;border-radius:999px;font-weight:800;font-size:.86rem;margin-bottom:22px}
+    .dot-live{width:8px;height:8px;border-radius:50%;background:var(--y);box-shadow:0 0 0 5px rgba(255,212,0,.16)}
+    .hero h1{font-size:clamp(2.4rem,5.4vw,4.3rem);font-weight:900;line-height:1.25;margin:0 0 16px}
+    .hero h1 .gold{display:block;color:var(--y)}
+    .hero-lead{font-size:1.13rem;color:#cfd4de;max-width:600px;margin:0 0 30px;line-height:1.95}
+    .audience-btns{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:650px;margin-bottom:28px}
+    .aud-card{border-radius:20px;padding:20px 22px;text-align:right;transition:transform .25s,box-shadow .25s;display:block}
+    .aud-card:hover{transform:translateY(-4px)}
+    .aud-card.for-biz{background:var(--y);color:#08090b;box-shadow:0 20px 45px -22px rgba(255,212,0,.5)}
+    .aud-card.for-biz small{display:block;font-weight:700;opacity:.8;margin-bottom:4px;font-size:.82rem}
+    .aud-card.for-biz strong{font-size:1.2rem;font-weight:900;display:block}
+    .aud-card.for-drv{background:rgba(21,24,30,.92);border:1.5px solid rgba(255,212,0,.45)}
+    .aud-card.for-drv small{display:block;font-weight:700;color:var(--y);margin-bottom:4px;font-size:.82rem}
+    .aud-card.for-drv strong{font-size:1.2rem;font-weight:900;color:#fff;display:block}
+    .aud-arrow{margin-top:10px;font-size:.84rem;font-weight:800;opacity:.85}
+    .hero-stats{display:flex;flex-wrap:wrap;gap:26px;padding-top:6px}
+    .hstat b{display:block;font-size:1.45rem;font-weight:900;color:var(--y);line-height:1.4}
+    .hstat span{font-size:.85rem;color:var(--muted)}
+    .hero-media{position:relative}
+    .hero-photo{border-radius:30px;overflow:hidden;border:1px solid rgba(255,212,0,.3);position:relative;box-shadow:0 35px 80px -30px rgba(0,0,0,.9)}
+    .hero-photo img{width:100%;height:520px;object-fit:cover}
+    .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,9,11,.95) 0%,rgba(8,9,11,.2) 42%,transparent 65%)}
+    .hero-photo-tag{position:absolute;top:20px;right:20px;z-index:2;background:var(--y);color:#000;font-weight:900;font-size:.8rem;padding:6px 14px;border-radius:999px}
+    .hero-float-card{position:absolute;bottom:24px;right:20px;left:20px;z-index:3;background:rgba(16,18,23,.94);backdrop-filter:blur(10px);border:1px solid rgba(255,212,0,.35);border-radius:20px;padding:16px 18px}
+    .hero-float-card .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .mini-steps{display:flex;gap:6px;margin-top:12px}
+    .mini-steps i{height:5px;flex:1;border-radius:5px;background:var(--y)}
+    .mini-steps i.off{background:rgba(255,255,255,.14)}
+
+    /* Ticker */
+    .ticker{background:var(--y);color:#08090b;padding:11px 0;overflow:hidden;font-weight:900}
+    .ticker-track{display:flex;width:max-content;gap:38px;animation:tick 26s linear infinite;white-space:nowrap}
+    .ticker-track span{display:inline-flex;align-items:center;gap:38px;font-size:.95rem}
+    @keyframes tick{from{transform:translateX(0)}to{transform:translateX(50%)}}
+
+    /* Cards & Grids */
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+    .card{background:linear-gradient(180deg,#181b22,#121419);border:1px solid var(--line);border-radius:var(--radius);padding:28px;position:relative;transition:transform .25s,border-color .25s}
+    .card:hover{border-color:rgba(255,212,0,.32);transform:translateY(-3px)}
+    .card.bar{border-right:4px solid var(--y)}
+    .card h3{color:var(--y);font-weight:800;font-size:1.2rem;margin:0 0 8px}
+    .card p{color:#cfd3dc;margin:0;font-size:.96rem}
+    .icon-box{width:56px;height:56px;border-radius:16px;background:rgba(255,212,0,.11);border:1px solid rgba(255,212,0,.25);display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:18px}
+    .num-circle{width:54px;height:54px;border-radius:50%;background:var(--y);color:#090a0c;font-weight:900;font-size:1.25rem;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;box-shadow:0 0 0 8px rgba(255,212,0,.1)}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center}
+    .photo-rounded{border-radius:26px;overflow:hidden;border:1px solid rgba(255,212,0,.22)}
+    .photo-rounded img{height:420px;width:100%;object-fit:cover}
+    .check-list li{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;color:#d7dbe3;font-size:.98rem}
+    .check-list li b{color:var(--y);font-weight:900}
+
+    /* Steps timeline */
+    .timeline{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-top:44px;position:relative}
+    .tl-item{flex:1;text-align:center;position:relative}
+    .tl-item::after{content:"";position:absolute;top:27px;right:-50%;width:100%;height:2px;background:repeating-linear-gradient(to left,rgba(255,212,0,.45) 0 10px,transparent 10px 20px);z-index:0}
+    .tl-item:last-child::after{display:none}
+
+    /* Business benefits highlight */
+    .subscribe-box{margin-top:60px;background:linear-gradient(135deg,rgba(255,212,0,.12),rgba(255,212,0,.02)),#121419;border:1px solid rgba(255,212,0,.28);border-radius:28px;padding:38px;display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}
+
+    /* Speed & Time */
+    .speed-number{font-size:clamp(4rem,10vw,6.8rem);font-weight:900;color:var(--y);line-height:1.05;letter-spacing:-2px}
+    .time-box{text-align:center;background:rgba(255,212,0,.08);border:1px solid rgba(255,212,0,.28);border-radius:22px;padding:26px 20px;margin:22px 0}
+    .track-bar{height:22px;border-radius:99px;background:#22252d;position:relative;overflow:hidden;margin:18px 0 8px}
+    .track-open{position:absolute;top:0;bottom:0;left:0;width:54.17%;background:linear-gradient(90deg,#ffe14d,#ffc400)}
+    .track-ext{position:absolute;top:0;bottom:0;left:54.17%;width:4.17%;background:repeating-linear-gradient(45deg,#ffd400 0 4px,#333 4px 8px)}
+    .track-marker{position:absolute;top:-4px;bottom:-4px;width:4px;background:#fff;border-radius:4px;box-shadow:0 0 10px rgba(255,255,255,.8);z-index:2}
+    .status-live{border-radius:14px;padding:13px 16px;border:1px solid rgba(255,255,255,.12);background:#111318;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;font-size:.92rem}
+
+    /* Sectors */
+    .sector-card{padding:0;overflow:hidden}
+    .sector-img{height:210px;overflow:hidden;position:relative}
+    .sector-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+    .sector-card:hover .sector-img img{transform:scale(1.06)}
+    .sector-body{padding:26px}
+
+    /* Phone Demo */
+    .demo-wrap{background:#101218;border:1px solid rgba(255,212,0,.24);border-radius:32px;padding:36px 26px;margin-top:40px}
+    .phones-row{display:flex;align-items:center;justify-content:center;gap:34px;flex-wrap:wrap}
+    .phone-mock{width:290px;background:#0b0c0f;border:7px solid #252932;border-radius:38px;overflow:hidden;box-shadow:0 26px 60px -25px rgba(0,0,0,.85)}
+    .pm-head{background:#171a21;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:space-between}
+    .pm-head strong{font-size:.92rem;font-weight:900}
+    .pm-tag{font-size:.68rem;padding:3px 9px;border-radius:99px;font-weight:800}
+    .pm-body{padding:16px;font-size:.84rem}
+    .pm-label{display:block;font-size:.75rem;color:var(--muted);margin-bottom:5px;font-weight:700}
+    .pm-input{width:100%;background:#14171d;border:1px solid rgba(255,255,255,.13);color:#fff;border-radius:10px;padding:9px 11px;font-family:inherit;font-size:.84rem;outline:none;margin-bottom:11px}
+    .pm-input:focus{border-color:var(--y)}
+    .demo-hub{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:170px;text-align:center}
+    .hub-logo{width:64px;height:64px;border-radius:18px;background:var(--y);color:#000;font-weight:900;font-size:1.6rem;display:flex;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(255,212,0,.28)}
+    .order-ticket{background:var(--y);color:#08090b;border-radius:16px;padding:14px;font-weight:800}
+    .order-ticket .line{background:rgba(255,255,255,.75);border-radius:10px;padding:8px 10px;margin:10px 0;font-size:.78rem}
+    .order-ticket button{width:100%;background:#08090b;color:var(--y);border:none;border-radius:10px;padding:9px;font-weight:900;cursor:pointer;font-family:inherit}
+    .order-status{font-size:.78rem;border-radius:11px;padding:10px;margin-top:10px;font-weight:800;line-height:1.6}
+    .note-demo{text-align:center;color:var(--muted);font-size:.84rem;margin-top:22px}
+
+    /* Requirements */
+    .req5{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:36px}
+    .req-card{background:linear-gradient(180deg,#191c23,#12141a);border:1px solid var(--line);border-radius:22px;padding:24px 18px;position:relative;border-top:4px solid var(--y)}
+    .req-num{width:42px;height:42px;border-radius:12px;background:var(--y);color:#08090b;font-weight:900;font-size:1.2rem;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+    .req-card h3{font-size:1.08rem;font-weight:900;margin:0 0 8px;color:#fff}
+    .req-card p{font-size:.88rem;color:var(--muted);margin:0}
+    .tip-banner{background:rgba(255,212,0,.08);border:1px solid rgba(255,212,0,.25);border-radius:18px;padding:16px 20px;display:flex;gap:14px;align-items:flex-start;margin:28px 0;color:#e7e9ee;font-size:.95rem}
+
+    /* Forms */
+    .form-shell{background:#111318;border:2px solid rgba(255,212,0,.45);border-radius:30px;overflow:hidden;box-shadow:0 30px 80px -40px rgba(0,0,0,.95)}
+    .form-top{background:linear-gradient(135deg,#ffda2e,#ffc400);color:#08090b;padding:26px 30px}
+    .form-top h3{margin:0;font-size:1.65rem;font-weight:900}
+    .form-top p{margin:4px 0 0;font-weight:700;color:#2c2700;font-size:.92rem}
+    .form-body{padding:30px}
+    .progress-card{background:#171a21;border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:28px}
+    .p-bar{height:10px;background:#0b0d10;border-radius:99px;overflow:hidden;margin:12px 0 16px}
+    .p-fill{height:100%;width:0;background:linear-gradient(90deg,#ffc400,#ffe45c);border-radius:99px;transition:width .35s}
+    .pills{display:flex;flex-wrap:wrap;gap:8px}
+    .pill{font-size:.78rem;font-weight:800;padding:6px 12px;border-radius:99px;background:#101216;border:1px solid rgba(255,255,255,.12);color:#c8cdd7;display:inline-flex;align-items:center;gap:6px;transition:all .25s}
+    .pill.ok{background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.5);color:#6ee7b7}
+    .f-sec-title{font-weight:900;color:var(--y);font-size:1.12rem;margin:28px 0 16px;display:flex;align-items:center;gap:10px}
+    .f-sec-title:first-of-type{margin-top:0}
+    .f-sec-title i{width:28px;height:28px;border-radius:9px;background:var(--y);color:#000;font-style:normal;font-size:.88rem;display:inline-flex;align-items:center;justify-content:center}
+    .f-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:7px;color:#eceef2}
+    .field input[type="text"],.field input[type="tel"],.field input[type="date"],.field select{width:100%;background:#0c0e12;border:1px solid rgba(255,255,255,.16);color:#fff;padding:13px 14px;border-radius:13px;font-family:inherit;font-size:.95rem;outline:none;transition:border-color .2s}
+    .field input:focus,.field select:focus{border-color:var(--y);box-shadow:0 0 0 3px rgba(255,212,0,.12)}
+    .field select option{background:#15181e;color:#fff}
+    .field input[type="date"]{color-scheme:dark}
+    .field input.invalid{border-color:var(--red)}
+    .field small.err-msg{display:none;color:var(--red);font-size:.79rem;margin-top:5px;font-weight:700}
+    .field.has-error small.err-msg{display:block}
+    .field small.help{display:block;color:var(--muted);font-size:.77rem;margin-top:5px}
+    .u-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .u-box{position:relative;border:2px dashed rgba(255,212,0,.35);border-radius:18px;background:#0c0e12;padding:18px;cursor:pointer;transition:border-color .2s,background .2s;text-align:center;min-height:140px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+    .u-box:hover,.u-box.drag{border-color:var(--y);background:rgba(255,212,0,.05)}
+    .u-box input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+    .u-box.done{border-style:solid;border-color:var(--green);background:rgba(52,211,153,.05)}
+    .u-box.bad{border-color:var(--red)}
+    .u-empty .u-icon{font-size:30px;margin-bottom:6px}
+    .u-empty b{display:block;color:#fff;font-size:.95rem;font-weight:800}
+    .u-empty span{display:block;color:var(--muted);font-size:.78rem;margin-top:4px}
+    .u-prev{width:100%;display:flex;align-items:center;gap:12px;text-align:right;direction:rtl}
+    .u-prev img{width:76px;height:76px;border-radius:12px;object-fit:cover;border:2px solid var(--green);flex-shrink:0}
+    .u-prev strong{display:block;color:var(--green);font-size:.84rem;font-weight:800}
+    .u-prev span{display:block;color:#d5d9e2;font-size:.77rem;margin-top:3px}
+    .u-prev em{display:block;color:var(--muted);font-size:.72rem;font-style:normal;margin-top:4px}
+    .u-box.bad .u-err{color:var(--red);font-size:.78rem;font-weight:700;margin-top:6px}
+    .chk{display:flex;align-items:flex-start;gap:11px;background:#171a21;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px 16px;cursor:pointer;margin-bottom:12px}
+    .chk input{width:21px;height:21px;accent-color:var(--y);margin-top:3px;flex-shrink:0;cursor:pointer}
+    .chk span{font-size:.9rem;color:#e6e8ee}
+    .alert-box{background:rgba(251,113,133,.1);border:1px solid rgba(251,113,133,.4);color:#fecdd3;border-radius:14px;padding:14px 18px;font-size:.88rem;font-weight:700;margin-top:20px;line-height:1.85}
+    .success-box{background:rgba(52,211,153,.1);border:2px solid rgba(52,211,153,.5);border-radius:22px;padding:28px;text-align:center;margin-bottom:26px}
+    .hp-field{position:absolute !important;width:1px;height:1px;margin:-1px;opacity:0;overflow:hidden;clip-path:inset(50%);pointer-events:none}
+
+    /* FAQ */
+    details.faq{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:14px;overflow:hidden}
+    details.faq summary{list-style:none;cursor:pointer;padding:20px 24px;font-weight:800;font-size:1.03rem;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    details.faq summary::-webkit-details-marker{display:none}
+    details.faq summary span.plus{color:var(--y);font-size:1.5rem;font-weight:900;transition:transform .25s;flex-shrink:0}
+    details.faq[open] summary span.plus{transform:rotate(45deg)}
+    details.faq .faq-a{padding:0 24px 20px;color:var(--muted);font-size:.96rem}
+
+    /* Modals & Toast */
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(6px);z-index:100;display:none;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+    .modal-overlay.open{display:flex}
+    .modal-box{background:#13161c;border:1.5px solid rgba(255,212,0,.45);border-radius:26px;width:min(620px,100%);max-height:92vh;overflow-y:auto;margin:auto;box-shadow:0 30px 80px rgba(0,0,0,.8)}
+    .modal-head{background:var(--y);color:#000;padding:18px 24px;display:flex;align-items:center;justify-content:space-between}
+    .modal-head h3{margin:0;font-size:1.2rem;font-weight:900}
+    .modal-x{background:none;border:none;color:#000;font-size:1.8rem;font-weight:900;line-height:1;cursor:pointer;padding:0 4px}
+    .modal-body{padding:24px}
+    .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--y);color:#000;font-weight:900;padding:13px 26px;border-radius:14px;z-index:200;box-shadow:0 15px 40px rgba(0,0,0,.5);max-width:92vw;text-align:center}
+    .float-actions{position:fixed;bottom:22px;left:22px;z-index:55;display:flex;flex-direction:column;gap:10px}
+    .social-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+    .social-btn{display:inline-flex;align-items:center;gap:9px;background:#14171e;border:1px solid rgba(255,212,0,.35);color:#fff;padding:10px 18px;border-radius:13px;font-weight:800;font-size:.9rem;transition:all .2s}
+    .social-btn:hover{border-color:var(--y);color:var(--y);transform:translateY(-2px)}
+    .social-btn svg{width:20px;height:20px;flex-shrink:0}
+    .social-btn[data-social="facebook"] svg{color:#1877F2}
+    .social-btn[data-social="instagram"] svg{color:#E1306C}
+    .social-btn[data-social="tiktok"] svg{color:#ffffff}
+    .fab{width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,212,0,.45);background:#14171e;color:var(--y);font-weight:900;font-size:1.2rem;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+    footer{background:#050607;border-top:3px solid var(--y);padding:44px 0 30px}
+    .footer-grid{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+    .email-big{font-size:clamp(1.2rem,3vw,2rem);color:var(--y);font-weight:900;direction:ltr;display:inline-block}
+
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+    .reveal.in{opacity:1;transform:none}
+
+    @media(max-width:1080px){
+      .main-nav{display:none}
+      .menu-btn{display:flex}
+      .header-cta{display:none}
+      .req5{grid-template-columns:repeat(3,1fr)}
+    }
+    @media(max-width:900px){
+      .hero{padding-top:122px}
+      .hero-grid,.split,.subscribe-box,.grid-2{grid-template-columns:1fr}
+      .hero-photo img{height:420px}
+      .grid-3{grid-template-columns:repeat(2,1fr)}
+      .grid-4{grid-template-columns:repeat(2,1fr)}
+      .req5{grid-template-columns:repeat(2,1fr)}
+      .sec{padding:68px 0}
+      .timeline{display:grid;grid-template-columns:repeat(2,1fr)}
+      .tl-item::after{display:none}
+      .subscribe-box{padding:26px}
+    }
+    @media(max-width:580px){
+      #downloadBoxes .btn{width:100%;margin-top:8px}
+      .driver-submit-row{grid-template-columns:1fr !important}
+      .audience-btns{grid-template-columns:1fr}
+      .grid-3,.grid-4,.req5,.f-grid,.u-grid,.timeline{grid-template-columns:1fr}
+      .form-body{padding:20px}
+      .form-top{padding:22px 20px}
+      .demo-wrap{padding:22px 14px}
+      .phones-row{gap:22px}
+      .hero-photo img{height:370px}
+      .m-btns{grid-template-columns:1fr}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      .reveal{opacity:1;transform:none;transition:none}
+      .ticker-track{animation:none}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-in">
+      <a href="#home" class="brand brand-logo" aria-label="DROO Delivery - الرئيسية"></a>
+
+      <nav class="main-nav" aria-label="القائمة الرئيسية">
+        <a href="#home">الرئيسية</a>
+        <a href="#business">للمطاعم والأعمال</a>
+        <a href="#sectors">القطاعات</a>
+        <a href="#downloadBoxes">حمل التطبيق</a>
+        <a href="#drivers">للمندوبين</a>
+        <a href="#faq">الأسئلة الشائعة</a>
+        <a href="#contact">تواصل معنا</a>
+      </nav>
+
+      <div class="header-cta">
+        <button type="button" class="btn btn-outline btn-sm" data-open-partner>اشترك كمنشأة</button>
+        <a href="#apply" class="btn btn-y btn-sm">قدّم كمندوب</a>
+      </div>
+
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobileNav">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#home">الرئيسية</a>
+      <a href="#business">للمطاعم والأعمال</a>
+      <a href="#sectors">القطاعات التي نخدمها</a>
+      <a href="#downloadBoxes">حمل تطبيق المندوب أو تطبيق المطعم</a>
+      <a href="#drivers">للمندوبين — شروط التقديم</a>
+      <a href="#faq">الأسئلة الشائعة</a>
+      <a href="#contact">تواصل معنا</a>
+      <div class="m-btns">
+        <button type="button" class="btn btn-outline btn-sm" data-open-partner>اشترك كمنشأة</button>
+        <a href="#apply" class="btn btn-y btn-sm">قدّم كمندوب</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge-pill"><span class="dot-live"></span> حلول توصيل مرنة للأعمال — خبرة حوالي 3 سنوات</div>
+        <h1>مندوبك أقرب…<span class="gold">وتشغيلك أسهل</span></h1>
+        <p class="hero-lead">بنربط المندوب بفرص شغل حقيقية، وبنربط المطعم أو البراند الناشئ بمندوب توصيل عند الحاجة — من خلال تطبيق إلكتروني سهل، سريع، وواضح.</p>
+
+        <div class="audience-btns">
+          <a href="#business" class="aud-card for-biz">
+            <small>للمطاعم والصيدليات والبراندات الناشئة</small>
+            <strong>عندي نشاط تجاري وعايز مندوب</strong>
+            <div class="aud-arrow">اعرف الاشتراك واطلب مندوب ←</div>
+          </a>
+          <a href="#apply" class="aud-card for-drv">
+            <small>للمندوبين — فرص شغل توصيل</small>
+            <strong>أنا مندوب وأبحث عن شغل</strong>
+            <div class="aud-arrow">شوف الشروط وقدّم الآن ←</div>
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hstat"><b dir="ltr">20–25 د</b><span>متوسط توفير المندوب*</span></div>
+          <div class="hstat"><b>12 ظهرًا – 1 ليلًا</b><span>مواعيد التشغيل يوميًا</span></div>
+          <div class="hstat"><b>تطبيقان</b><span>تطبيق للمندوب وتطبيق للمنشأة</span></div>
+        </div>
+        <p class="muted" style="font-size:.78rem;margin:10px 0 0">*في الظروف المعتادة، وقد تصل المدة في أوقات الضغط إلى 30 دقيقة كحد أقصى.</p>
+      </div>
+
+      <div class="hero-media">
+        <div class="hero-photo">
+          <span class="hero-photo-tag">DROO DELIVERY</span>
+          <img src="https://images.pexels.com/photos/34399242/pexels-photo-34399242.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1100&h=1300" alt="مندوب توصيل يركب دراجة نارية لتوصيل الطلبات" fetchpriority="high">
+          <div class="hero-float-card">
+            <div class="row">
+              <div>
+                <div style="font-size:.74rem;color:var(--y);font-weight:800">مثال لطلب من التطبيق</div>
+                <strong style="font-size:1.05rem;font-weight:900">تم توفير المندوب من نفس المنطقة</strong>
+              </div>
+              <span style="font-size:.72rem;background:rgba(52,211,153,.15);color:#6ee7b7;padding:4px 10px;border-radius:99px;font-weight:800">جاهز للتوصيل</span>
+            </div>
+            <div class="mini-steps"><i></i><i></i><i></i><i class="off"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ticker -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>مندوبك أقرب… وتشغيلك أسهل • المطاعم • الصيدليات • الأعمال الأونلاين • البراندات الناشئة • حلول توصيل مرنة للأعمال • DROO Delivery •</span>
+      <span>مندوبك أقرب… وتشغيلك أسهل • المطاعم • الصيدليات • الأعمال الأونلاين • البراندات الناشئة • حلول توصيل مرنة للأعمال • DROO Delivery •</span>
+    </div>
+  </div>
+
+  <!-- About -->
+  <section class="sec sec-alt" id="about">
+    <div class="container">
+      <div class="center reveal">
+        <span class="eyebrow">من نحن</span>
+        <h2 class="sec-title">منصة واحدة تجمع <span class="y">الأعمال والمناديب</span></h2>
+        <div class="sec-line"></div>
+        <p class="sec-sub">شركة <strong style="color:#fff">DROO Delivery</strong> هي شركة تقدم خدمة توفير مناديب التوصيل للأعمال من خلال تطبيق إلكتروني، لتسهيل طلب المندوب وإدارة تفاصيل التوصيل بطريقة واضحة وسريعة. وفي نفس الوقت، بتساعد المندوب يلاقي شغل توصيل من مطاعم وأنشطة محتاجة مندوب باستمرار.</p>
+      </div>
+
+      <div class="grid-3" style="margin-top:44px">
+        <div class="card bar reveal">
+          <div class="icon-box">📱</div>
+          <h3>منصة واحدة</h3>
+          <p>طلب المندوب يتم من خلال التطبيق، ببيانات واضحة وتفاصيل محددة للطلب.</p>
+        </div>
+        <div class="card bar reveal">
+          <div class="icon-box">🏪</div>
+          <h3>خدمة للأعمال</h3>
+          <p>نخدم الأنشطة التجارية التي تحتاج إلى توصيل الطلبات بطريقة عملية وسريعة.</p>
+        </div>
+        <div class="card bar reveal">
+          <div class="icon-box">🔄</div>
+          <h3>تشغيل مرن</h3>
+          <p>طلب مندوب حسب المنطقة وتفاصيل الطلب واحتياج التشغيل الفعلي.</p>
+        </div>
+      </div>
+
+      <div class="split" style="margin-top:76px">
+        <div class="photo-rounded reveal">
+          <img src="https://images.pexels.com/photos/4393670/pexels-photo-4393670.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1100&h=1000" alt="تجهيز طلبات المطاعم للتوصيل" loading="lazy">
+        </div>
+        <div class="reveal">
+          <span class="eyebrow">خدمتنا</span>
+          <h2 class="sec-title">مندوب توصيل <span class="y">عند الحاجة</span><br>من غير راتب شهري ثابت</h2>
+          <div class="sec-line" style="margin-bottom:24px"></div>
+          <p class="muted" style="font-size:1.05rem;margin-bottom:22px">نوفر للمنشآت وسيلة عملية لطلب مندوب توصيل عند الحاجة، دون الحاجة إلى تعيين مندوب براتب شهري ثابت ضمن فريق العمل.</p>
+          <div class="grid-2" style="gap:16px">
+            <div class="card bar" style="padding:20px">
+              <h3 style="font-size:1.05rem">توفير المندوب</h3>
+              <p style="font-size:.88rem">يتم توفير المندوب من خلال منظومة DROO Delivery والتطبيق.</p>
+            </div>
+            <div class="card bar" style="padding:20px">
+              <h3 style="font-size:1.05rem">طلب عند الحاجة</h3>
+              <p style="font-size:.88rem">يحدد النشاط المنطقة المطلوبة ويضيف بيانات العميل وسعر الأوردر.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Business -->
+  <section class="sec" id="business">
+    <div class="container">
+      <div class="center reveal">
+        <span class="eyebrow">للمطاعم والصيدليات والبراندات الناشئة</span>
+        <h2 class="sec-title">طريقة استخدام <span class="y">التطبيق</span></h2>
+        <div class="sec-line"></div>
+        <p class="sec-sub">خطوات بسيطة لإرسال طلب المندوب ومشاركة بيانات التوصيل.</p>
+      </div>
+
+      <div class="grid-4" style="margin-top:44px">
+        <div class="card center reveal"><div class="num-circle" dir="ltr">01</div><h3>افتح التطبيق</h3><p>ابدأ طلب خدمة التوصيل من خلال تطبيق المنشأة.</p></div>
+        <div class="card center reveal"><div class="num-circle" dir="ltr">02</div><h3>حدد المنطقة</h3><p>اختر المنطقة المراد توصيل الطلب إليها.</p></div>
+        <div class="card center reveal"><div class="num-circle" dir="ltr">03</div><h3>أدخل التفاصيل</h3><p>اكتب عنوان العميل وسعر الأوردر.</p></div>
+        <div class="card center reveal"><div class="num-circle" dir="ltr">04</div><h3>أرسل الطلب</h3><p>أكمل الطلب وانتظر توفير المندوب.</p></div>
+      </div>
+
+      <div class="grid-4" style="margin-top:22px">
+        <div class="card bar reveal"><h3>تكلفة اشتراك بسيطة</h3><p>تدفع المنشأة مبلغ الاشتراك المتفق عليه مع الشركة.</p></div>
+        <div class="card bar reveal"><h3>تقليل الأعباء الثابتة</h3><p>لا تحتاج المنشأة إلى تخصيص مرتب شهري ثابت لمندوب توصيل.</p></div>
+        <div class="card bar reveal"><h3>سهولة الطلب</h3><p>إرسال طلب المندوب وتفاصيله من خلال التطبيق.</p></div>
+        <div class="card bar reveal"><h3>مرونة التشغيل</h3><p>طلب مندوب وفق احتياج العمل والمنطقة.</p></div>
+      </div>
+
+      <div class="subscribe-box reveal">
+        <div>
+          <span class="eyebrow">خطوات الاشتراك</span>
+          <h3 style="font-size:1.75rem;font-weight:900;margin:0 0 12px">ابدأ طلب مناديب التوصيل <span class="y">في خطوتين</span></h3>
+          <p class="muted" style="margin:0 0 22px">لأصحاب المطاعم والبراندات الناشئة: سجّل بيانات نشاطك في نموذج الاشتراك أو كلّم مسؤول المبيعات مباشرة.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px">
+            <button type="button" class="btn btn-y" data-open-partner>سجّل بيانات منشأتك الآن</button>
+            <a href="#apps" class="btn btn-dark">شوف تطبيق المطعم</a>
+          </div>
+        </div>
+        <div>
+          <div class="card bar" style="margin-bottom:14px;padding:20px">
+            <h3>1. تواصل مع مسؤول المبيعات</h3>
+            <p>يتم مناقشة احتياجات نشاطك التجاري، ثم الاتفاق على تفاصيل الاشتراك وطريقة بدء استخدام التطبيق.</p>
+          </div>
+          <div class="card bar" style="padding:20px">
+            <h3>2. بداية التعاون</h3>
+            <p>تواصل معنا، اتفق على التفاصيل، وابدأ طلب مناديب التوصيل من التطبيق.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Speed & Hours -->
+  <section class="sec sec-alt" id="hours">
+    <div class="container grid-2">
+      <div class="card bar reveal" style="padding:36px">
+        <span class="eyebrow">سرعة توفير المندوبين</span>
+        <h2 class="sec-title" style="font-size:1.9rem">مدة توفير المندوب<br><span class="y">في الظروف المعتادة</span></h2>
+        <div class="center" style="padding:22px 0">
+          <div class="speed-number" dir="ltr">20–25</div>
+          <div style="font-size:1.5rem;font-weight:900">دقيقة</div>
+        </div>
+        <div class="grid-2" style="gap:14px">
+          <div class="card bar" style="padding:16px"><h3 style="font-size:1rem">أوقات الضغط</h3><p style="font-size:.86rem">قد تصل المدة إلى 30 دقيقة كحد أقصى.</p></div>
+          <div class="card bar" style="padding:16px"><h3 style="font-size:1rem">توفير حسب المنطقة</h3><p style="font-size:.86rem">يتم التعامل مع الطلب وفق المنطقة واحتياج التشغيل.</p></div>
+        </div>
+      </div>
+
+      <div class="card bar reveal" style="padding:36px">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <span class="eyebrow" style="margin-bottom:0">مواعيد التشغيل اليومية</span>
+          <span style="font-size:.82rem;color:var(--muted)" id="cairoClock" dir="ltr"></span>
+        </div>
+        <div class="time-box">
+          <div style="font-size:1.55rem;font-weight:900">من الساعة 12 ظهرًا</div>
+          <div class="y" style="font-weight:800;margin:4px 0">حتى الساعة</div>
+          <div class="y" style="font-size:1.75rem;font-weight:900">1 بعد منتصف الليل</div>
+        </div>
+        <div class="track-bar" aria-hidden="true">
+          <div class="track-open"></div>
+          <div class="track-ext"></div>
+          <div class="track-marker hidden" id="trackMarker"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-bottom:16px">
+          <span>12 ظهرًا</span><span>12 مساءً</span><span>1 ليلًا</span><span>2 صباحًا</span>
+        </div>
+        <div class="status-live" id="liveStatusBox" style="margin-bottom:14px">
+          <span id="liveStatusText">جاري حساب حالة التشغيل…</span>
+        </div>
+        <div class="card bar" style="padding:16px;background:#1c1f27">
+          <h3 style="font-size:1rem">تمديد عند وجود طلب قائم</h3>
+          <p style="font-size:.88rem">يمتد التشغيل حتى الساعة 2 صباحًا في حالة وجود أوردر جاري توصيله.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sectors -->
+  <section class="sec" id="sectors">
+    <div class="container">
+      <div class="center reveal">
+        <span class="eyebrow">قطاعاتنا</span>
+        <h2 class="sec-title">القطاعات التي <span class="y">نخدمها</span></h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="grid-3" style="margin-top:40px">
+        <article class="card sector-card reveal">
+          <div class="sector-img"><img src="https://images.pexels.com/photos/4393670/pexels-photo-4393670.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=650" alt="توصيل طلبات المطاعم" loading="lazy"></div>
+          <div class="sector-body"><h3>المطاعم</h3><p>توصيل طلبات الطعام إلى العملاء بسرعة ومرونة وقت ضغط الطلبات.</p></div>
+        </article>
+        <article class="card sector-card reveal">
+          <div class="sector-img"><img src="https://images.pexels.com/photos/31900637/pexels-photo-31900637.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=650" alt="توصيل احتياجات الصيدليات" loading="lazy"></div>
+          <div class="sector-body"><h3>الصيدليات</h3><p>تسهيل توصيل احتياجات العملاء لمندوب من نفس المنطقة.</p></div>
+        </article>
+        <article class="card sector-card reveal">
+          <div class="sector-img"><img src="https://images.pexels.com/photos/7289709/pexels-photo-7289709.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=650" alt="توصيل طلبات الأعمال الأونلاين والبراندات الناشئة" loading="lazy"></div>
+          <div class="sector-body"><h3>الأعمال الأونلاين والبراندات الناشئة</h3><p>دعم المتاجر والأنشطة التي تبيع عبر الإنترنت في توصيل طلبات عملائها.</p></div>
+        </article>
+      </div>
+      <p class="center" style="margin-top:36px;font-size:1.2rem;font-weight:800;color:#e5e7eb">حل توصيل يخدم الأنشطة التجارية التي تحتاج إلى توصيل الطلبات.</p>
+    </div>
+  </section>
+
+  <!-- Apps + Interactive Demo -->
+  <section class="sec sec-alt" id="apps">
+    <div class="container">
+      <div class="center reveal">
+        <span class="eyebrow">منظومة متكاملة</span>
+        <h2 class="sec-title">تطبيق <span class="y">للمندوب</span> وتطبيق <span class="y">للمطعم والمنشأة</span></h2>
+        <div class="sec-line"></div>
+        <p class="sec-sub">جرب بنفسك محاكاة سريعة: املأ بيانات طلب تجريبي في «تطبيق المطعم» واضغط إرسال، وشوف الطلب بيوصل إزاي في «تطبيق المندوب».</p>
+      </div>
+
+      <div class="demo-wrap reveal">
+        <div class="phones-row">
+          <!-- Restaurant phone -->
+          <div class="phone-mock">
+            <div class="pm-head">
+              <strong>🏪 تطبيق المطعم</strong>
+              <span class="pm-tag" style="background:rgba(255,212,0,.15);color:var(--y)">المنشأة</span>
+            </div>
+            <div class="pm-body">
+              <label class="pm-label" for="dmZone">المنطقة</label>
+              <select id="dmZone" class="pm-input">
+                <option>مدينة نصر</option><option>التجمع الخامس</option><option>الدقي</option><option>المعادي</option><option>مصر الجديدة</option><option>المهندسين</option>
+              </select>
+              <label class="pm-label" for="dmAddr">عنوان العميل</label>
+              <input id="dmAddr" class="pm-input" type="text" value="12 شارع الطيران – الدور الثالث">
+              <label class="pm-label" for="dmPrice">سعر الأوردر</label>
+              <input id="dmPrice" class="pm-input" type="text" inputmode="numeric" value="250">
+              <button type="button" id="dmSend" class="btn btn-y" style="width:100%;padding:11px;font-size:.92rem">إرسال طلب مندوب 🚀</button>
+              <div id="dmRestStatus" class="order-status" style="background:#171a21;color:#cfd3dc">مستعد لإرسال طلب جديد.</div>
+            </div>
+          </div>
+
+          <div class="demo-hub">
+            <div class="hub-logo">D</div>
+            <strong class="y" style="font-size:.9rem">منظومة DROO</strong>
+            <span style="font-size:1.6rem;color:var(--y)">⇄</span>
+            <small class="muted" style="font-size:.75rem">يربط طلب المنشأة بمندوب في نفس المنطقة</small>
+          </div>
+
+          <!-- Courier phone -->
+          <div class="phone-mock">
+            <div class="pm-head">
+              <strong>🛵 تطبيق المندوب</strong>
+              <span class="pm-tag" style="background:rgba(52,211,153,.16);color:#6ee7b7">متاح للطلبات</span>
+            </div>
+            <div class="pm-body" style="min-height:300px">
+              <div style="font-size:.75rem;color:var(--muted);font-weight:700;margin-bottom:10px">الطلبات المتاحة في منطقتك</div>
+              <div id="dmDrvIdle" style="text-align:center;padding:44px 10px;color:var(--muted)">
+                <div style="font-size:34px;margin-bottom:8px">📡</div>
+                <div style="font-weight:700;color:#cfd3dc;font-size:.85rem">بينتظر طلب من المنطقة…</div>
+                <p style="font-size:.74rem;margin-top:8px">اضغط «إرسال طلب مندوب» من موبايل المطعم.</p>
+              </div>
+              <div id="dmDrvOrder" class="order-ticket hidden">
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:.84rem">
+                  <span>🔥 طلب توصيل جديد</span>
+                  <span id="dmOrderId" dir="ltr" style="font-size:.74rem;background:rgba(0,0,0,.14);padding:2px 7px;border-radius:6px">#1024</span>
+                </div>
+                <div class="line">
+                  <div>📍 المنطقة: <b id="dmOutZone">—</b></div>
+                  <div>🏠 العنوان: <b id="dmOutAddr">—</b></div>
+                  <div style="border-top:1px solid rgba(0,0,0,.15);margin-top:5px;padding-top:5px">💵 سعر الأوردر: <b id="dmOutPrice">—</b> ج.م</div>
+                </div>
+                <button type="button" id="dmAccept">قبول الطلب ✓</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="note-demo">* الصورة دي محاكاة توضيحية لتسهيل الفهم — التطبيق الفعلي بيشتغل على موبايلك ومن خلاله بيستقبل المندوب الطلبات وتفاصيلها.</p>
+      </div>
+
+      <!-- خانتين للتحميل تحت بعض: للمندوب ثم للمطعم -->
+      <div id="downloadBoxes" style="margin-top:48px;display:flex;flex-direction:column;gap:22px;max-width:760px;margin-inline:auto">
+
+        <!-- 1) حمل تطبيق المندوب -->
+        <div class="card bar reveal" style="padding:28px 26px">
+          <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+            <div class="icon-box" style="margin:0;flex-shrink:0;width:64px;height:64px;font-size:32px">🛵</div>
+            <div style="flex:1;min-width:200px">
+              <h3 style="font-size:1.45rem;margin:0 0 4px">تطبيق المندوب</h3>
+              <p class="muted" style="font-size:.93rem;margin:0">للكباتن — استقبل طلبات التوصيل وتابع تفاصيلها من موبايلك.</p>
+            </div>
+            <a href="https://play.google.com/store/apps/details?id=dev.m1hisham.droodriver" id="btnDlDriver" target="_blank" rel="noopener" class="btn btn-y" style="min-width:235px;padding:15px 26px;font-size:1.06rem">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 2.5v19c0 .8.9 1.3 1.6.8l11-8.3c.5-.4.5-1.1 0-1.5L4.6 1.7C3.9 1.2 3 1.7 3 2.5z" opacity=".95"/></svg>
+              حمل التطبيق
+            </a>
+          </div>
+        </div>
+
+        <!-- 2) حمل تطبيق المطعم -->
+        <div class="card bar reveal" style="padding:28px 26px">
+          <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+            <div class="icon-box" style="margin:0;flex-shrink:0;width:64px;height:64px;font-size:32px">🏪</div>
+            <div style="flex:1;min-width:200px">
+              <h3 style="font-size:1.45rem;margin:0 0 4px">تطبيق المطعم</h3>
+              <p class="muted" style="font-size:.93rem;margin:0">للمطاعم والصيدليات والبراندات — اطلب مندوب توصيل في ثواني.</p>
+            </div>
+            <a href="https://play.google.com/store/apps/details?id=dev.m1hisham.droopartner" id="btnDlBusiness" target="_blank" rel="noopener" class="btn btn-y" style="min-width:235px;padding:15px 26px;font-size:1.06rem">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 2.5v19c0 .8.9 1.3 1.6.8l11-8.3c.5-.4.5-1.1 0-1.5L4.6 1.7C3.9 1.2 3 1.7 3 2.5z" opacity=".95"/></svg>
+              حمل التطبيق
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Drivers -->
+  <section class="sec" id="drivers">
+    <div class="container">
+      <div class="split">
+        <div class="reveal">
+          <span class="eyebrow">فرص شغل للمناديب</span>
+          <h2 class="sec-title">أنت مندوب؟<br><span class="y">إحنا بنساعدك تلاقي شغل أقربلك</span></h2>
+          <div class="sec-line" style="margin-bottom:24px"></div>
+          <p class="muted" style="font-size:1.06rem;margin-bottom:22px">DROO Delivery بتساعد المندوب يلاقي طلبات توصيل من مطاعم وصيدليات وبراندات ناشئة محتاجة مندوب. إحنا بننظم التعامل بين الطرفين من خلال تطبيق المندوب، وتقدر تشتغل في الزون اللي إنت حافظه وعارف شوارعه كويس.</p>
+          <div class="grid-2" style="gap:12px;margin-bottom:28px">
+            <div class="card bar" style="padding:16px"><h3 style="font-size:.98rem">📍 شغل في زونك</h3><p style="font-size:.83rem">اشتغل في المنطقة اللي بتعرفها وتحب تنزل فيها.</p></div>
+            <div class="card bar" style="padding:16px"><h3 style="font-size:.98rem">🏪 طلبات من منشآت</h3><p style="font-size:.83rem">طلبات من مطاعم وأعمال تجارية محتاجة توصيل.</p></div>
+            <div class="card bar" style="padding:16px"><h3 style="font-size:.98rem">📱 تطبيق للمندوب</h3><p style="font-size:.83rem">تفاصيل الطلب والمنطقة والعنوان من التطبيق.</p></div>
+            <div class="card bar" style="padding:16px"><h3 style="font-size:.98rem">🕐 تشغيل مرن</h3><p style="font-size:.83rem">تشغيل يومي من 12 ظهرًا لـ 1 بعد نص الليل.</p></div>
+          </div>
+          <a href="#apply" class="btn btn-y" style="font-size:1.1rem;padding:16px 34px">قدّم الآن كمندوب ↓</a>
+        </div>
+        <div class="photo-rounded reveal">
+          <img src="https://images.pexels.com/photos/32482938/pexels-photo-32482938.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1100&h=1050" alt="مندوب توصيل مستعد للعمل ليلاً" loading="lazy">
+        </div>
+      </div>
+
+      <!-- 5 Requirements -->
+      <div class="center reveal" style="margin-top:96px">
+        <span class="eyebrow">المتطلبات الأساسية</span>
+        <h3 class="sec-title">إيه اللي بنحتاجه منك <span class="y">عشان تقدّم؟</span></h3>
+        <div class="sec-line"></div>
+        <p class="sec-sub">بنطلب منك 5 حاجات بس — جهّزهم بوضوح، وارفعهم من فورم التقديم تحت في دقائق.</p>
+      </div>
+
+      <div class="req5">
+        <div class="req-card reveal"><div class="req-num">1</div><h3>صورة البطاقة الشخصية</h3><p>صورة واضحة لبطاقتك وكل البيانات عليها مقروءة.</p></div>
+        <div class="req-card reveal"><div class="req-num">2</div><h3>صور الرخصة سارية</h3><p>صور الرخصة كاملة ومقروءة، و<strong style="color:var(--y)">سارية وليست منتهية</strong>.</p></div>
+        <div class="req-card reveal"><div class="req-num">3</div><h3>صورة شخصية واضحة</h3><p>صورة حديثة لوجهك بوضوح وإضاءة كويسة.</p></div>
+        <div class="req-card reveal"><div class="req-num">4</div><h3>رقم هاتف يعمل</h3><p>رقم شغال عليه <strong style="color:#fff">واتساب ومكالمات</strong> للتواصل معاك.</p></div>
+        <div class="req-card reveal"><div class="req-num">5</div><h3>حافظ الزون</h3><p>تكون <strong style="color:#fff">حافظ الزون اللي هتنزل فيه</strong> ومناطقه وشوارعه.</p></div>
+      </div>
+
+      <div class="tip-banner reveal" style="margin-top:34px">
+        <span style="font-size:26px">💡</span>
+        <div><strong class="y">نصيحة عشان طلبك يتقبل بسرعة:</strong> صوّر البطاقة والرخصة في مكان إضاءته كويسة والموبايل على طول فوق الورقة، وابعد الفلاش عن الأرقام وتوقيت انتهاء الرخصة عشان متعملش لمعة فوق الكلام.</div>
+      </div>
+
+      <!-- Driver Application Form -->
+      <div id="apply" class="form-shell reveal" style="margin-top:46px">
+        <div class="form-top" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px">
+          <div>
+            <h3>استمارة تقديم المناديب — DROO Delivery</h3>
+            <p>املأ بياناتك وارفع الصور الأربع، وهيتم إرسال طلبك لمراجعة الإدارة.</p>
+          </div>
+          <span style="background:#08090b;color:var(--y);font-weight:900;padding:7px 16px;border-radius:11px;font-size:.86rem;direction:ltr">JOIN AS A COURIER</span>
+        </div>
+
+        <div class="form-body">
+          <div id="driverSuccess" class="success-box hidden">
+            <div style="font-size:50px;margin-bottom:8px">🎉</div>
+            <h3 style="color:#6ee7b7;font-size:1.6rem;font-weight:900;margin:0 0 10px">تم استلام طلبك بنجاح يا كابتن!</h3>
+            <p style="color:#e6e8ee;max-width:560px;margin:0 auto 12px">بياناتك وصورك اتبعتت لإدارة DROO Delivery على الإيميل الرسمي وجاري مراجعتها.</p>
+            <div style="display:inline-block;background:#0c0e12;border:1px dashed var(--y);color:var(--y);font-weight:900;padding:8px 20px;border-radius:12px;margin-bottom:14px;direction:ltr" id="successRef">—</div>
+            <p class="muted" style="font-size:.88rem;margin:0 0 20px">خلّي موبايلك مفتوح وعلى واتساب، وهنكلمك عليه بعد مراجعة بياناتك لتفعيل التطبيق.</p>
+            <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap">
+              <button type="button" class="btn btn-dark btn-sm" id="newAppBtn">تقديم طلب لشخص آخر</button>
+            </div>
+          </div>
+
+          <div class="progress-card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong style="font-size:.95rem">مستوى اكتمال متطلبات التقديم</strong>
+              <strong class="y" id="progText" style="font-size:1.15rem">0%</strong>
+            </div>
+            <div class="p-bar"><div class="p-fill" id="progFill"></div></div>
+            <div class="pills">
+              <span class="pill" data-pill="basic"><b>○</b> الاسم والمحافظة</span>
+              <span class="pill" data-pill="id"><b>○</b> صورة البطاقة</span>
+              <span class="pill" data-pill="lic"><b>○</b> صور الرخصة سارية</span>
+              <span class="pill" data-pill="selfie"><b>○</b> صورة شخصية</span>
+              <span class="pill" data-pill="phone"><b>○</b> رقم واتساب ومكالمات</span>
+              <span class="pill" data-pill="zone"><b>○</b> حافظ الزون</span>
+            </div>
+          </div>
+
+          <form id="driverForm" novalidate="novalidate">
+            <div class="hp-field" aria-hidden="true">
+              <label for="d-website">اتركه فارغًا</label>
+              <input type="text" id="d-website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="f-sec-title"><i>1</i> بياناتك الأساسية ورقم التواصل</div>
+            <div class="f-grid">
+              <div class="field">
+                <label for="dName">الاسم بالكامل (زي البطاقة) *</label>
+                <input type="text" id="dName" autocomplete="name" placeholder="مثال: محمد أحمد السيد" required>
+                <small class="err-msg">اكتب اسمك ثنائي أو ثلاثي كما في البطاقة.</small>
+              </div>
+              <div class="field">
+                <label for="dPhone">رقم الهاتف (واتساب ومكالمات) *</label>
+                <input type="tel" id="dPhone" inputmode="tel" dir="ltr" placeholder="01XXXXXXXXX" maxlength="16" required>
+                <small class="help">اكتب رقم مصري من 11 رقم (010 أو 011 أو 012 أو 015).</small>
+                <small class="err-msg">اكتب رقم موبايل مصري صحيح من 11 رقم.</small>
+              </div>
+              <div class="field">
+                <label for="dGov">المحافظة *</label>
+                <select id="dGov" required>
+                  <option value="">— اختر المحافظة —</option>
+                  <option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>القليوبية</option><option>الشرقية</option><option>الدقهلية</option><option>الغربية</option><option>المنوفية</option><option>كفر الشيخ</option><option>البحيرة</option><option>دمياط</option><option>بورسعيد</option><option>الإسماعيلية</option><option>السويس</option><option>شمال سيناء</option><option>جنوب سيناء</option><option>الفيوم</option><option>بني سويف</option><option>المنيا</option><option>أسيوط</option><option>سوهاج</option><option>قنا</option><option>الأقصر</option><option>أسوان</option><option>البحر الأحمر</option><option>مطروح</option><option>الوادي الجديد</option>
+                </select>
+                <small class="err-msg">اختر المحافظة.</small>
+              </div>
+              <div class="field">
+                <label for="dVehicle">وسيلة التنقل</label>
+                <select id="dVehicle">
+                  <option value="موتوسيكل">موتوسيكل</option>
+                  <option value="سكوتر">سكوتر</option>
+                  <option value="سيارة">سيارة</option>
+                  <option value="دراجة (عجلة)">دراجة (عجلة)</option>
+                  <option value="بدون وسيلة حاليًا">بدون وسيلة حاليًا</option>
+                </select>
+              </div>
+              <div class="field" style="grid-column:1/-1">
+                <label for="dZone">الزون اللي حافظه وهتنزل فيه *</label>
+                <input type="text" id="dZone" placeholder="مثال: مدينة نصر — الحي السابع والعاشر وشارع مصطفى النحاس والحروف" required>
+                <small class="err-msg">اكتب اسم الزون والمناطق اللي بتشتغل فيها بوضوح.</small>
+              </div>
+              <div class="field" style="grid-column:1/-1">
+                <label for="dExpiry">تاريخ انتهاء الرخصة *</label>
+                <input type="date" id="dExpiry" required>
+                <small class="help">بنطلبها عشان نتأكد إن الرخصة سارية — لازم التاريخ بعد النهاردة.</small>
+                <small class="err-msg">لازم تحدد تاريخ صلاحية الرخصة، ولازم يكون تاريخ انتهائها ساري.</small>
+              </div>
+            </div>
+
+            <div class="f-sec-title" style="justify-content:space-between;flex-wrap:wrap">
+              <span style="display:inline-flex;align-items:center;gap:10px"><i>2</i> ارفع الصور المطلوبة الأربع *</span>
+              <small class="muted" style="font-size:.78rem;font-weight:600">✨ بنحسّن حجم الصور ونضغطها تلقائيًا بجودة واضحة</small>
+            </div>
+
+            <div class="u-grid">
+              <div>
+                <div class="u-box" id="box-idCard">
+                  <input type="file" accept="image/jpeg,image/png,image/webp" data-ukey="idCard" aria-label="صورة البطاقة الشخصية">
+                  <div class="u-empty"><div class="u-icon">🪪</div><b>صورة البطاقة الشخصية *</b><span>اضغط هنا لاختيار صورة واضحة</span></div>
+                  <div class="u-prev hidden"></div>
+                </div>
+                <div class="u-err-msg hidden" data-uerr="idCard" style="color:var(--red);font-size:.78rem;font-weight:700;margin-top:4px">ارفع صورة البطاقة الشخصية.</div>
+              </div>
+              <div>
+                <div class="u-box" id="box-selfie">
+                  <input type="file" accept="image/jpeg,image/png,image/webp" data-ukey="selfie" aria-label="الصورة الشخصية الواضحة">
+                  <div class="u-empty"><div class="u-icon">🙂</div><b>صورة شخصية واضحة *</b><span>صورة حديثة لوجهك بدون نظارة شمس أو كمامة</span></div>
+                  <div class="u-prev hidden"></div>
+                </div>
+                <div class="u-err-msg hidden" data-uerr="selfie" style="color:var(--red);font-size:.78rem;font-weight:700;margin-top:4px">ارفع صورة شخصية واضحة.</div>
+              </div>
+              <div>
+                <div class="u-box" id="box-licFront">
+                  <input type="file" accept="image/jpeg,image/png,image/webp" data-ukey="licFront" aria-label="صورة الرخصة الوجه الأول">
+                  <div class="u-empty"><div class="u-icon">🪪</div><b>صورة الرخصة — الوجه الأول *</b><span>الوجه اللي فيه البيانات وتاريخ الانتهاء</span></div>
+                  <div class="u-prev hidden"></div>
+                </div>
+                <div class="u-err-msg hidden" data-uerr="licFront" style="color:var(--red);font-size:.78rem;font-weight:700;margin-top:4px">ارفع صورة الوجه الأول للرخصة.</div>
+              </div>
+              <div>
+                <div class="u-box" id="box-licBack">
+                  <input type="file" accept="image/jpeg,image/png,image/webp" data-ukey="licBack" aria-label="صورة الرخصة الوجه الثاني">
+                  <div class="u-empty"><div class="u-icon">🪪</div><b>صورة الرخصة — الوجه الثاني *</b><span>الوجه التاني للرخصة أو التجديدات</span></div>
+                  <div class="u-prev hidden"></div>
+                </div>
+                <div class="u-err-msg hidden" data-uerr="licBack" style="color:var(--red);font-size:.78rem;font-weight:700;margin-top:4px">ارفع صورة الوجه الثاني للرخصة.</div>
+              </div>
+            </div>
+
+            <div class="f-sec-title"><i>3</i> تأكيد الشروط والموافقة</div>
+            <label class="chk"><input type="checkbox" id="ckLic"><span>أؤكد أن <strong class="y">الرخصة سارية</strong> وغير منتهية، وأن صور البطاقة والرخصة واضحة وحقيقية.</span></label>
+            <label class="chk"><input type="checkbox" id="ckPhone"><span>أؤكد أن الرقم اللي كتبته <strong class="y">شغال عليه واتساب وبيستقبل مكالمات</strong> هكلم عليه.</span></label>
+            <label class="chk"><input type="checkbox" id="ckZone"><span>أؤكد أنني <strong class="y">حافظ الزون اللي هنزل فيه</strong> وعارف شوارعه ومناطقه كويس.</span></label>
+            <label class="chk"><input type="checkbox" id="ckConsent"><span>أوافق على إن بياناتي وصوري تتبعت لإدارة DROO Delivery لمراجعة طلب التقديم فقط.</span></label>
+
+            <div id="driverAlert" class="alert-box hidden" role="alert"></div>
+
+            <div style="display:grid;grid-template-columns:1fr auto;gap:14px;margin-top:26px" class="driver-submit-row">
+              <button type="submit" class="btn btn-y" id="driverSubmitBtn" style="font-size:1.08rem;padding:16px">إرسال طلب الانضمام مع الصور 📨</button>
+              <button type="button" class="btn btn-dark" id="driverShareBtn" title="مشاركة الطلب مع الصور عبر واتساب أو الإيميل">مشاركة / واتساب 📲</button>
+            </div>
+            <p class="muted center" style="font-size:.8rem;margin:16px 0 0">بريد الإدارة الرسمي للاستفسار: <span class="y" style="font-weight:800" dir="ltr">deliverydroo@gmail.com</span></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec sec-alt" id="faq">
+    <div class="container" style="max-width:900px">
+      <div class="center reveal">
+        <span class="eyebrow">عندك سؤال؟</span>
+        <h2 class="sec-title">الأسئلة <span class="y">الشائعة</span></h2>
+        <div class="sec-line"></div>
+      </div>
+      <div style="margin-top:40px" class="reveal">
+        <details class="faq" open>
+          <summary><span>إيه المطلوب مني بالظبط عشان أقدّم كمندوب؟</span><span class="plus">+</span></summary>
+          <div class="faq-a">صورة البطاقة الشخصية، صور الرخصة وتكون سارية (مش منتهية)، صورة شخصية واضحة، رقم هاتف يعمل على واتساب ومكالمات، وإنك تكون حافظ الزون اللي هتنزل فيه. ارفعهم كلهم من فورم التقديم في الصفحة دي.</div>
+        </details>
+        <details class="faq">
+          <summary><span>هل لازم مندوب براتب شهري ثابت لما أشترك كمطعم أو براند ناشئ؟</span><span class="plus">+</span></summary>
+          <div class="faq-a">لا، إحنا بنوفرلك مندوب توصيل عند الحاجة فقط من خلال التطبيق. بتدفع مبلغ اشتراك بسيط متفق عليه مع الشركة من غير تخصيص راتب شهري ثابت لمندوب داخل فريقك.</div>
+        </details>
+        <details class="faq">
+          <summary><span>التطبيق بيخدم مين؟ وإيه القطاعات اللي بتشتغلوا فيها؟</span><span class="plus">+</span></summary>
+          <div class="faq-a">عندنا تطبيق مخصص للمندوب وتطبيق مخصص للمطعم/المنشأة. بنخدم المطاعم (توصيل طلبات الطعام إلى العملاء)، والصيدليات (تسهيل توصيل احتياجات العملاء)، والأعمال الأونلاين والبراندات الناشئة اللي بتبيع عبر الإنترنت.</div>
+        </details>
+        <details class="faq">
+          <summary><span>إيه مواعيد التشغيل وقد إيه بيوصل المندوب؟</span><span class="plus">+</span></summary>
+          <div class="faq-a">مواعيد التشغيل من الساعة 12 ظهرًا حتى الساعة 1 بعد منتصف الليل، ويمتد التشغيل حتى الساعة 2 صباحًا في حالة وجود أوردر جاري توصيله. مدة توفير المندوب في الظروف المعتادة 20–25 دقيقة، وفي أوقات الضغط قد تصل إلى 30 دقيقة كحد أقصى حسب المنطقة.</div>
+        </details>
+        <details class="faq">
+          <summary><span>هل أقدر أحمل تطبيق المطعم وأشتغل عليه فورًا؟</span><span class="plus">+</span></summary>
+          <div class="faq-a">تطبيق المنشأة متاح للمطاعم والأنشطة المشتركة. الخطوات هي التواصل مع مسؤول المبيعات ومناقشة احتياجات نشاطك والاتفاق على تفاصيل الاشتراك، وبعدها بيتم تفعيل حسابك وتبدأ طلب مندوب من التطبيق.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="sec" id="contact">
+    <div class="container center reveal">
+      <div class="brand-logo" style="width:290px;max-width:85%;margin:0 auto 20px"></div>
+      <span class="eyebrow">تواصل معنا</span>
+      <h2 class="sec-title">خلّي توصيل طلباتك <span class="y">أسهل مع DROO Delivery</span></h2>
+      <p class="sec-sub" style="margin-bottom:30px">للتواصل والاستفسار عن الاشتراك للمطاعم والبراندات أو التقديم كمندوب — ابعتلنا مباشرة.</p>
+      <a href="mailto:deliverydroo@gmail.com" class="email-big">deliverydroo@gmail.com</a>
+
+      <div class="social-row">
+        <a class="social-btn" data-social="facebook" target="_blank" rel="noopener" aria-label="صفحة فيسبوك DROO Delivery">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21.9v-7.4h2.5l.4-2.9h-2.9V9.7c0-.8.2-1.4 1.5-1.4h1.4V5.7c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5v2.5H8.5v2.9H11v7.4h2.5z"/></svg>
+          <span>فيسبوك</span>
+        </a>
+        <a class="social-btn" data-social="instagram" target="_blank" rel="noopener" aria-label="حساب إنستجرام DROO Delivery">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg>
+          <span>إنستجرام</span>
+        </a>
+        <a class="social-btn" data-social="tiktok" target="_blank" rel="noopener" aria-label="حساب تيك توك DROO Delivery">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.7 3c.4 2.2 1.9 3.7 4.1 4v3c-1.6 0-3-.5-4.1-1.4v6.5c0 3.4-2.5 5.7-5.7 5.7-3.1 0-5.5-2.3-5.5-5.4 0-3.2 2.6-5.6 6-5.3v3.2c-1.6-.3-3 .8-3 2.2 0 1.3 1 2.2 2.3 2.2 1.5 0 2.5-1.1 2.5-2.8V3h3.4z"/></svg>
+          <span>تيك توك</span>
+        </a>
+      </div>
+
+      <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:28px">
+        <button type="button" class="btn btn-y" id="copyEmailBtn">نسخ البريد الإلكتروني 📋</button>
+        <a href="mailto:deliverydroo@gmail.com" class="btn btn-dark">ابعت رسالة بالإيميل ✉️</a>
+        <button type="button" class="btn btn-outline hidden" id="contactWaBtn">تواصل على واتساب 💬</button>
+      </div>
+      <p class="y" style="margin-top:34px;font-weight:900;letter-spacing:1px">DROO DELIVERY</p>
+      <p class="muted" style="margin:0">مندوبك أقرب… وتشغيلك أسهل</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="brand-logo" style="width:185px"></div>
+      <div style="display:flex;gap:20px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)">
+        <a href="#business">للأعمال</a>
+        <a href="#drivers">للمندوبين</a>
+        <a href="#apps">التطبيقات</a>
+        <a href="#contact">تواصل معنا</a>
+      </div>
+      <div class="social-row" style="margin-top:0">
+        <a class="social-btn" data-social="facebook" target="_blank" rel="noopener" aria-label="صفحة فيسبوك DROO Delivery">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21.9v-7.4h2.5l.4-2.9h-2.9V9.7c0-.8.2-1.4 1.5-1.4h1.4V5.7c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5v2.5H8.5v2.9H11v7.4h2.5z"/></svg>
+          <span>فيسبوك</span>
+        </a>
+        <a class="social-btn" data-social="instagram" target="_blank" rel="noopener" aria-label="حساب إنستجرام DROO Delivery">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg>
+          <span>إنستجرام</span>
+        </a>
+        <a class="social-btn" data-social="tiktok" target="_blank" rel="noopener" aria-label="حساب تيك توك DROO Delivery">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.7 3c.4 2.2 1.9 3.7 4.1 4v3c-1.6 0-3-.5-4.1-1.4v6.5c0 3.4-2.5 5.7-5.7 5.7-3.1 0-5.5-2.3-5.5-5.4 0-3.2 2.6-5.6 6-5.3v3.2c-1.6-.3-3 .8-3 2.2 0 1.3 1 2.2 2.3 2.2 1.5 0 2.5-1.1 2.5-2.8V3h3.4z"/></svg>
+          <span>تيك توك</span>
+        </a>
+      </div>
+      <div class="muted" style="font-size:.84rem">© <span id="year">2026</span> DROO Delivery — جميع الحقوق محفوظة</div>
+    </div>
+  </footer>
+
+  <div class="float-actions">
+    <button type="button" class="fab hidden" id="toTopBtn" aria-label="الرجوع للأعلى">↑</button>
+  </div>
+
+  <!-- Partner Modal -->
+  <div class="modal-overlay" id="partnerModal" role="dialog" aria-modal="true" aria-labelledby="partnerModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="partnerModalTitle">طلب اشتراك منشأة / مطعم / براند ناشئ</h3>
+        <button type="button" class="modal-x" data-close-modal aria-label="إغلاق">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted" style="font-size:.9rem;margin-top:0">سجّل بياناتك وهيتواصل معك مسؤول المبيعات لمناقشة احتياجات نشاطك التجاري والاتفاق على تفاصيل الاشتراك وطريقة بدء استخدام التطبيق.</p>
+        <div id="partnerSuccess" class="success-box hidden">
+          <div style="font-size:44px">✅</div>
+          <h4 style="color:#6ee7b7;font-weight:900;font-size:1.3rem;margin:6px 0">تم إرسال طلب منشأتك بنجاح!</h4>
+          <p class="muted" style="margin:0">مسؤول المبيعات هيتواصل معاك على الرقم اللي سجلته.</p>
+        </div>
+        <form id="partnerForm">
+          <div class="f-grid">
+            <div class="field">
+              <label for="bName">اسم المطعم / البراند *</label>
+              <input type="text" id="bName" required placeholder="اكتب اسم النشاط">
+            </div>
+            <div class="field">
+              <label for="bSector">نوع النشاط *</label>
+              <select id="bSector" required>
+                <option value="مطعم">مطعم</option>
+                <option value="صيدلية">صيدلية</option>
+                <option value="أعمال أونلاين">أعمال أونلاين / متجر إلكتروني</option>
+                <option value="براند ناشئ">براند ناشئ</option>
+                <option value="أخرى">نشاط آخر</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bPhone">رقم الموبايل للتواصل *</label>
+              <input type="tel" id="bPhone" dir="ltr" placeholder="01XXXXXXXXX" required>
+            </div>
+            <div class="field">
+              <label for="bArea">المحافظة والمنطقة *</label>
+              <input type="text" id="bArea" placeholder="مثال: القاهرة – مدينة نصر" required>
+            </div>
+            <div class="field" style="grid-column:1/-1">
+              <label for="bNotes">تفاصيل بسيطة عن احتياجك (اختياري)</label>
+              <input type="text" id="bNotes" placeholder="مثال: محتاجين مندوب في أوقات الذروة من 6 لـ 12 مساءً">
+            </div>
+          </div>
+          <div class="hp-field" aria-hidden="true"><input type="text" id="p-website" tabindex="-1" autocomplete="off"></div>
+          <div id="partnerAlert" class="alert-box hidden"></div>
+          <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
+            <button type="submit" class="btn btn-y" id="partnerSubmitBtn" style="flex:1">إرسال طلب الاشتراك 🚀</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info / Share Helper Modal -->
+  <div class="modal-overlay" id="infoModal" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width:520px">
+      <div class="modal-head">
+        <h3 id="infoTitle">تنبيه</h3>
+        <button type="button" class="modal-x" data-close-modal aria-label="إغلاق">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="infoText" style="color:#e3e6ec;white-space:pre-line;font-size:.95rem;margin-top:0;line-height:1.9"></p>
+        <div id="infoActions" style="display:flex;flex-direction:column;gap:10px;margin-top:18px"></div>
+      </div>
+    </div>
+  </div>
+
+  <iframe name="droo_hidden_frame" id="droo_hidden_frame" style="display:none;width:0;height:0;border:0" title="نموذج الإرسال الخفي"></iframe>
+  <div class="toast hidden" id="toast" role="status"></div>
+
+  <script>
+    //<![CDATA[
+    /* =====================================================================
+       1) إعدادات الموقع — عدّل القيم دي بس بعد رفع المشروع على GitHub
+       ===================================================================== */
+    const CONFIG = {
+      email: 'deliverydroo@gmail.com',     // الإيميل الرسمي لاستقبال الطلبات والاستفسارات
+      whatsapp: '',                        // رقم واتساب الإدارة بكود الدولة بدون + مثل: '201012345678'
+      appsScriptUrl: '',                   // رابط Google Apps Script (Web App) لاستقبال الطلبات والصور على الإيميل وGoogle Drive تلقائياً
+
+      // روابط تحميل التطبيقين
+      driverApp: {
+        play: 'https://play.google.com/store/apps/details?id=dev.m1hisham.droodriver',
+        apple: '',
+        apk: ''
+      }, // تطبيق المندوب
+      businessApp: {
+        play: 'https://play.google.com/store/apps/details?id=dev.m1hisham.droopartner',
+        apple: '',
+        apk: ''
+      }, // تطبيق المطعم / المنشأة (دلفري درو | Droo)
+
+      // روابط صفحات التواصل الاجتماعي الرسمية لـ DROO Delivery
+      social: {
+        facebook: 'https://www.facebook.com/share/1Bp97DLHsy/',
+        instagram: 'https://www.instagram.com/1_delivery_droo',
+        tiktok: 'https://www.tiktok.com/@droo.delivery'
+      },
+
+      // ارفع صورة اللوجو بتاعك جنب index.html باسم logo.png وهتظهر تلقائياً؛ ولو مش مرفوعة يظهر اللوجو SVG المطابق
+      logoUrl: './logo.png'
+    };
+    /* ===================================================================== */
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Logo SVG مطابق للشعار الجديد (DROO بتدرج أبيض وذهبي 3D + 3 خطوط سرعة يسار D + شريط DELIVERY بالخطوط الجانبية بالداخل)
+    function logoSVG(idx){
+      var gGold = 'drooGold' + idx;
+      var gWhite = 'drooWhite' + idx;
+      var gRing = 'drooRing' + idx;
+      return '<svg viewBox="0 0 680 232" class="brand-svg" role="img" aria-label="DROO Delivery" direction="ltr">' +
+        '<defs>' +
+          '<linearGradient id="' + gGold + '" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0%" stop-color="#FFF275"/>' +
+            '<stop offset="48%" stop-color="#FFD000"/>' +
+            '<stop offset="100%" stop-color="#F29B00"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="' + gRing + '" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0%" stop-color="#FFE84D"/>' +
+            '<stop offset="55%" stop-color="#FFC800"/>' +
+            '<stop offset="100%" stop-color="#E58C00"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="' + gWhite + '" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0%" stop-color="#FFFFFF"/>' +
+            '<stop offset="68%" stop-color="#ECEFF4"/>' +
+            '<stop offset="100%" stop-color="#CFD5DF"/>' +
+          '</linearGradient>' +
+        '</defs>' +
+        '<g transform="translate(132,12) skewX(-14)" stroke-linejoin="round" stroke-linecap="round">' +
+          // Outer golden contour wrapping speed lines + DROO
+          '<g fill="url(#' + gRing + ')" stroke="url(#' + gRing + ')" stroke-width="26">' +
+            '<rect x="-78" y="42" width="114" height="14" rx="7"/>' +
+            '<rect x="-98" y="68" width="90" height="14" rx="7"/>' +
+            '<rect x="-72" y="94" width="60" height="14" rx="7"/>' +
+            '<text x="0" y="128" font-family="\'Arial Black\', Impact, Arial, sans-serif" font-weight="900" font-size="136">D</text>' +
+            '<text x="116" y="126" font-family="\'Arial Black\', Impact, Arial, sans-serif" font-weight="900" font-size="134">R</text>' +
+            '<text x="234" y="125" font-family="\'Arial Black\', Impact, Arial, sans-serif" font-weight="900" font-size="140">O</text>' +
+            '<text x="364" y="120" font-family="\'Arial Black\', Impact, Arial, sans-serif" font-weight="900" font-size="146">O</text>' +
+          '</g>' +
+          // Inner black contour
+          '<g fill="#08090b" stroke="#08090b" stroke-width="14">' +
+            '<rect x="-78" y="42" width="114" height="14" rx="7"/>' +
+            '<rect x="-98" y="68" width="90" height="14" rx="7"/>' +
+            '<rect x="-72" y="94" width="60" height="14" rx="7"/>' +
+            '<text x="0" y="128" font-family="\'Arial Black\', Impact, Arial, sans-serif" font-weight="900" font-size="136">D</text>' +
+            '<text x="116" y="126" font-family="\'Arial Black\', Impact, Arial, sans-serif" font-weight="900" font-size="134">R</text>' +
+            '<text x="234" y="125" font-family="\'Arial Black\', Impact, Arial, sans-serif" font-weight="900" font-size="140">O</text>' +
+            '<text x="364" y="120" font-family="\'Arial Black\', Impact, Arial, sans-serif" font-weight="900" font-size="146">O</text>' +
+          '</g>' +
+          // Glossy letters
+          '<g font-family="\'Arial Black\', Impact, Arial, sans-serif" font-weight="900">' +
+            '<text x="0" y="128" font-size="136" fill="url(#' + gWhite + ')">D</text>' +
+            '<text x="116" y="126" font-size="134" fill="url(#' + gGold + ')">R</text>' +
+            '<text x="234" y="125" font-size="140" fill="url(#' + gWhite + ')">O</text>' +
+            '<text x="364" y="120" font-size="146" fill="url(#' + gWhite + ')">O</text>' +
+          '</g>' +
+          // 3 golden speed bars on the left of D
+          '<g fill="url(#' + gGold + ')">' +
+            '<path d="M-74 42 H44 L36 56 H-74 A7 7 0 0 1 -74 42 Z"/>' +
+            '<path d="M-94 68 H-6 L-12 82 H-94 A7 7 0 0 1 -94 68 Z"/>' +
+            '<path d="M-68 94 H-14 L-20 108 H-68 A7 7 0 0 1 -68 94 Z"/>' +
+          '</g>' +
+        '</g>' +
+        // Bottom DELIVERY pill with tapered golden speed bars inside
+        '<g direction="ltr">' +
+          '<rect x="92" y="154" width="496" height="62" rx="31" fill="#08090b" stroke="url(#' + gRing + ')" stroke-width="11"/>' +
+          '<rect x="100" y="162" width="480" height="46" rx="23" fill="#0d0e12" stroke="#000000" stroke-width="3"/>' +
+          '<polygon points="122,175 188,175 184,183 128,183" fill="url(#' + gGold + ')"/>' +
+          '<polygon points="134,189 184,189 181,196 140,196" fill="url(#' + gGold + ')"/>' +
+          '<polygon points="492,175 558,175 552,183 496,183" fill="url(#' + gGold + ')"/>' +
+          '<polygon points="496,189 546,189 540,196 499,196" fill="url(#' + gGold + ')"/>' +
+          '<text x="340" y="197" text-anchor="middle" font-family="\'Arial Black\', Arial, Helvetica, sans-serif" font-weight="900" font-style="italic" font-size="34" letter-spacing="8" fill="url(#' + gWhite + ')">DELIVERY</text>' +
+        '</g>' +
+      '</svg>';
+    }
+    document.querySelectorAll('.brand-logo').forEach(function(el, idx){
+      if (CONFIG.logoUrl) {
+        var img = document.createElement('img');
+        img.src = CONFIG.logoUrl;
+        img.alt = 'DROO Delivery';
+        img.className = 'brand-img';
+        img.onerror = function(){ el.innerHTML = logoSVG(idx); };
+        el.innerHTML = '';
+        el.appendChild(img);
+      } else {
+        el.innerHTML = logoSVG(idx);
+      }
+    });
+
+    // Toast + Modals
+    var toastTimer;
+    function toast(msg){
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function(){ t.classList.add('hidden'); }, 4200);
+    }
+    function openInfoModal(title, text, buttons){
+      document.getElementById('infoTitle').textContent = title;
+      document.getElementById('infoText').textContent = text;
+      var wrap = document.getElementById('infoActions');
+      wrap.innerHTML = '';
+      (buttons || []).forEach(function(b){
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn ' + (b.style || 'btn-y');
+        btn.textContent = b.text;
+        btn.addEventListener('click', function(){
+          if (b.close !== false) closeModal('infoModal');
+          if (b.onClick) b.onClick();
+        });
+        wrap.appendChild(btn);
+      });
+      openModal('infoModal');
+    }
+    function openModal(id){ document.getElementById(id).classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function closeModal(id){ document.getElementById(id).classList.remove('open'); document.body.style.overflow = ''; }
+    document.querySelectorAll('[data-close-modal]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var overlay = b.closest('.modal-overlay');
+        if (overlay) closeModal(overlay.id);
+      });
+    });
+    document.querySelectorAll('.modal-overlay').forEach(function(m){
+      m.addEventListener('click', function(e){ if (e.target === m) closeModal(m.id); });
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') document.querySelectorAll('.modal-overlay.open').forEach(function(m){ closeModal(m.id); });
+    });
+
+    // Mobile Menu
+    var menuBtn = document.getElementById('menuBtn');
+    var mobileNav = document.getElementById('mobileNav');
+    menuBtn.addEventListener('click', function(){
+      var isOpen = mobileNav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+    mobileNav.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){ mobileNav.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); });
+    });
+
+    // Back to top + Reveal
+    window.addEventListener('scroll', function(){
+      document.getElementById('toTopBtn').classList.toggle('hidden', window.scrollY < 500);
+    }, { passive:true });
+    document.getElementById('toTopBtn').addEventListener('click', function(){ window.scrollTo({ top:0, behavior:'smooth' }); });
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+    } else {
+      document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+    }
+
+    // Email buttons & WhatsApp
+    document.getElementById('copyEmailBtn').addEventListener('click', function(){
+      var email = CONFIG.email;
+      function done(){ toast('تم نسخ البريد الإلكتروني ✓'); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(done).catch(function(){ fallbackCopy(email); done(); });
+      } else { fallbackCopy(email); done(); }
+    });
+    function fallbackCopy(t){
+      var ta = document.createElement('textarea');
+      ta.value = t; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch(e) {}
+      document.body.removeChild(ta);
+    }
+    if (CONFIG.whatsapp) {
+      var waBtn = document.getElementById('contactWaBtn');
+      waBtn.classList.remove('hidden');
+      waBtn.addEventListener('click', function(){
+        window.open('https://wa.me/' + CONFIG.whatsapp.replace(/\D/g,'') + '?text=' + encodeURIComponent('أهلاً DROO Delivery، عندي استفسار عن خدماتكم.'), '_blank');
+      });
+    }
+
+    // روابط السوشيال ميديا من CONFIG (لو رابط فاضي الزر بيختفي تلقائيًا)
+    document.querySelectorAll('[data-social]').forEach(function(a){
+      var url = (CONFIG.social || {})[a.getAttribute('data-social')];
+      if (url) { a.href = url; } else { a.style.display = 'none'; }
+    });
+
+    // تحميل التطبيق من الخانتين المباشرتين
+    if (CONFIG.driverApp && CONFIG.driverApp.play) document.getElementById('btnDlDriver').href = CONFIG.driverApp.play;
+    if (CONFIG.businessApp && CONFIG.businessApp.play) document.getElementById('btnDlBusiness').href = CONFIG.businessApp.play;
+
+    // App download buttons (wired to CONFIG)
+    document.querySelectorAll('[data-download]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var which = btn.getAttribute('data-download');
+        var store = btn.getAttribute('data-store');
+        var map = which === 'driver' ? CONFIG.driverApp : CONFIG.businessApp;
+        var url = map[store];
+        var appLabel = which === 'driver' ? 'تطبيق المندوب' : 'تطبيق المطعم / المنشأة';
+        if (url) { window.open(url, '_blank'); return; }
+        if (which === 'driver') {
+          openInfoModal('تحميل تطبيق المندوب 🛵', 'تطبيق المندوب بيتم تفعيله للمندوبين اللي قدّموا وقبلت أوراقهم.\n\nقدّم طلبك الأول وبعد مراجعة البيانات هنبعتلك رابط التحميل وتفاصيل تشغيل الحساب على واتساب.', [
+            { text: 'قدّم طلب انضمامك كمندوب الآن', onClick: function(){ document.getElementById('apply').scrollIntoView({ behavior:'smooth' }); } },
+            { text: 'اسأل عن رابط التحميل بالإيميل', style: 'btn-dark', onClick: function(){ window.location.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('استفسار عن تحميل تطبيق المندوب'); } }
+          ]);
+        } else {
+          openInfoModal('تحميل تطبيق المطعم / المنشأة 🏪', appLabel + ' مخصص للمنشآت المشتركة مع DROO Delivery.\n\nاشترك الأول عشان مسؤول المبيعات يتفق معاك على التفاصيل ويفعّل حسابك على التطبيق.', [
+            { text: 'سجّل طلب اشتراك منشأتك الآن', onClick: function(){ openModal('partnerModal'); } },
+            { text: 'تواصل بالإيميل', style: 'btn-dark', onClick: function(){ window.location.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('طلب تحميل تطبيق المطعم'); } }
+          ]);
+        }
+      });
+    });
+
+    // Cairo clock & operating window
+    function updateClock(){
+      try {
+        var fmt = new Intl.DateTimeFormat('en-GB', { timeZone:'Africa/Cairo', hour:'2-digit', minute:'2-digit', hour12:false });
+        var p = fmt.format(new Date()).split(':').map(Number);
+        var h = p[0] % 24, m = p[1], mins = h*60 + m;
+        document.getElementById('cairoClock').textContent = 'القاهرة ' + String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0');
+        var txt = document.getElementById('liveStatusText');
+        var marker = document.getElementById('trackMarker');
+        // Track represents 12:00 PM (0 min) -> 02:00 AM next day (840 mins)
+        if ((mins >= 720 && mins < 1440) || (mins >= 0 && mins < 60)) {
+          var since = mins >= 720 ? mins - 720 : mins + 720;
+          marker.classList.remove('hidden');
+          marker.style.left = (since / 840 * 100) + '%';
+          txt.textContent = '🟢 التشغيل شغال دلوقتي — استقبال طلبات المندوبين متاح';
+          txt.style.color = '#6ee7b7';
+        } else if (mins >= 60 && mins < 120) {
+          marker.classList.remove('hidden');
+          marker.style.left = ((mins + 720) / 840 * 100) + '%';
+          txt.textContent = '🟡 فترة التمديد — لتوصيل الأوردرات القائمة فقط حتى 2 صباحًا';
+          txt.style.color = '#FFD400';
+        } else {
+          marker.classList.add('hidden');
+          txt.textContent = '⚪ خارج مواعيد التشغيل حاليًا — بنبدأ 12 ظهرًا بتوقيت القاهرة';
+          txt.style.color = '#cfd3dc';
+        }
+      } catch(e) {}
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
+
+    // Interactive Phones Demo
+    var demoTimer = null;
+    var dmSend = document.getElementById('dmSend');
+    var dmRestStatus = document.getElementById('dmRestStatus');
+    dmSend.addEventListener('click', function(){
+      clearTimeout(demoTimer);
+      var zone = document.getElementById('dmZone').value;
+      var addr = document.getElementById('dmAddr').value.trim() || 'عنوان العميل المسجل';
+      var price = (document.getElementById('dmPrice').value || '').replace(/[^\d]/g,'') || '0';
+
+      document.getElementById('dmDrvOrder').classList.add('hidden');
+      document.getElementById('dmDrvIdle').classList.remove('hidden');
+      dmRestStatus.style.background = 'rgba(255,212,0,.12)';
+      dmRestStatus.style.color = '#FFD400';
+      dmRestStatus.textContent = '⏳ جاري البحث عن أقرب مندوب متاح في منطقة ' + zone + '…';
+      dmSend.disabled = true;
+
+      demoTimer = setTimeout(function(){
+        document.getElementById('dmOutZone').textContent = zone;
+        document.getElementById('dmOutAddr').textContent = addr;
+        document.getElementById('dmOutPrice').textContent = price;
+        document.getElementById('dmOrderId').textContent = '#' + Math.floor(1000 + Math.random()*8999);
+        document.getElementById('dmDrvIdle').classList.add('hidden');
+        document.getElementById('dmDrvOrder').classList.remove('hidden');
+        dmRestStatus.textContent = '📡 تم إرسال طلبك لمنظومة المندوبين في المنطقة.';
+        dmSend.disabled = false;
+      }, 1100);
+    });
+    document.getElementById('dmAccept').addEventListener('click', function(){
+      document.getElementById('dmDrvOrder').innerHTML = '<div style="text-align:center;padding:30px 10px;color:#08090b;font-weight:900">✅ تم قبول الطلب!<br><span style="font-size:.85rem;font-weight:700">جاري توصيل الأوردر للعميل</span></div>';
+      dmRestStatus.style.background = 'rgba(52,211,153,.14)';
+      dmRestStatus.style.color = '#6ee7b7';
+      dmRestStatus.textContent = '✅ تم توفير المندوب! استلم مندوب من نفس المنطقة الطلب وجاري التوصيل.';
+    });
+
+    // ================= FORM SUBMISSION HELPER (Hidden iframe — works cross-origin on GitHub Pages without CORS issues) =================
+    var hiddenFrame = document.getElementById('droo_hidden_frame');
+    var activePost = null;
+    hiddenFrame.addEventListener('load', function(){
+      if (activePost) {
+        clearTimeout(activePost.timer);
+        var cb = activePost.onDone;
+        activePost = null;
+        cb();
+      }
+    });
+    function submitToAppsScript(payload, onDone, onTimeout){
+      if (activePost) return false; // prevent double submission
+      var f = document.createElement('form');
+      f.method = 'POST';
+      f.action = CONFIG.appsScriptUrl;
+      f.target = 'droo_hidden_frame';
+      f.style.display = 'none';
+      var inp = document.createElement('input');
+      inp.type = 'hidden';
+      inp.name = 'payload';
+      inp.value = JSON.stringify(payload);
+      f.appendChild(inp);
+      document.body.appendChild(f);
+      var timer = setTimeout(function(){
+        if (activePost) {
+          activePost = null;
+          onTimeout();
+        }
+      }, 55000);
+      activePost = { timer: timer, onDone: onDone };
+      f.submit();
+      setTimeout(function(){ if (f.parentNode) f.parentNode.removeChild(f); }, 8000);
+      return true;
+    }
+
+    // ================= DRIVER APPLICATION LOGIC =================
+    var IMAGE_META = [
+      { key: 'idCard', label: 'صورة البطاقة الشخصية' },
+      { key: 'selfie', label: 'الصورة الشخصية الواضحة' },
+      { key: 'licFront', label: 'صورة الرخصة - الوجه الأول' },
+      { key: 'licBack', label: 'صورة الرخصة - الوجه الثاني' }
+    ];
+    var uploads = {}; // key -> { file: Blob, dataUrl, size }
+
+    function toEnglishDigits(str){
+      return String(str || '')
+        .replace(/[٠-٩]/g, function(d){ return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); })
+        .replace(/[۰-۹]/g, function(d){ return String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)); });
+    }
+    function normalizePhone(str){
+      var p = toEnglishDigits(str).replace(/\D/g, '');
+      if (p.indexOf('0020') === 0) p = p.slice(4);
+      else if (p.indexOf('20') === 0 && p.length === 12) p = p.slice(2);
+      if (p.length === 10 && p.charAt(0) === '1') p = '0' + p;
+      return p;
+    }
+    function todayISO(){
+      var now = new Date();
+      try {
+        var iso = new Intl.DateTimeFormat('en-CA', { timeZone:'Africa/Cairo', year:'numeric', month:'2-digit', day:'2-digit' }).format(now);
+        return iso;
+      } catch(e){
+        return now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
+      }
+    }
+    document.getElementById('dExpiry').min = todayISO();
+    document.getElementById('dExpiry').value = '';
+
+    function formatKB(bytes){ return Math.round(bytes / 1024) + ' KB'; }
+
+    // Compress image on selection so upload is fast and text stays readable
+    function compressToJpeg(file){
+      return new Promise(function(resolve, reject){
+        var reader = new FileReader();
+        reader.onload = function(ev){
+          var img = new Image();
+          img.onload = function(){
+            try {
+              var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+              if (!w || !h) { reject(new Error('invalid')); return; }
+              var maxDim = 1400;
+              if (w > maxDim || h > maxDim) {
+                if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+                else { w = Math.round(w * maxDim / h); h = maxDim; }
+              }
+              var canvas = document.createElement('canvas');
+              canvas.width = w; canvas.height = h;
+              var ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#ffffff'; ctx.fillRect(0,0,w,h);
+              ctx.drawImage(img, 0, 0, w, h);
+              var qualities = [0.82, 0.72, 0.62, 0.52];
+              var dataUrl = canvas.toDataURL('image/jpeg', qualities[0]);
+              for (var i = 1; i < qualities.length; i++) {
+                var approxBytes = Math.round((dataUrl.split(',')[1] || '').length * 0.75);
+                if (approxBytes <= 950 * 1024) break;
+                dataUrl = canvas.toDataURL('image/jpeg', qualities[i]);
+              }
+              var base64 = dataUrl.split(',')[1];
+              var bin = atob(base64), arr = new Uint8Array(bin.length);
+              for (var j = 0; j < bin.length; j++) arr[j] = bin.charCodeAt(j);
+              var blob = new Blob([arr], { type: 'image/jpeg' });
+              resolve({ blob: blob, dataUrl: dataUrl, size: blob.size });
+            } catch(err){ reject(err); }
+          };
+          img.onerror = function(){ reject(new Error('load')); };
+          img.src = ev.target.result;
+        };
+        reader.onerror = function(){ reject(new Error('read')); };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function updateProgress(){
+      var nameOk = document.getElementById('dName').value.trim().split(/\s+/).length >= 2 && document.getElementById('dName').value.trim().length >= 5;
+      var govOk = document.getElementById('dGov').value !== '';
+      var phoneOk = /^01[0125]\d{8}$/.test(normalizePhone(document.getElementById('dPhone').value)) && document.getElementById('ckPhone').checked;
+      var zoneOk = document.getElementById('dZone').value.trim().length >= 3 && govOk && document.getElementById('ckZone').checked;
+      var licDateOk = !!document.getElementById('dExpiry').value && document.getElementById('dExpiry').value >= todayISO();
+      var states = {
+        basic: nameOk && govOk,
+        id: !!uploads.idCard,
+        lic: !!(uploads.licFront && uploads.licBack) && licDateOk && document.getElementById('ckLic').checked,
+        selfie: !!uploads.selfie,
+        phone: phoneOk,
+        zone: zoneOk
+      };
+      var count = 0;
+      Object.keys(states).forEach(function(k){
+        var pill = document.querySelector('[data-pill="' + k + '"]');
+        if (states[k]) { count++; pill.classList.add('ok'); pill.querySelector('b').textContent = '✓'; }
+        else { pill.classList.remove('ok'); pill.querySelector('b').textContent = '○'; }
+      });
+      var pct = Math.round(count / 6 * 100);
+      document.getElementById('progText').textContent = pct + '%';
+      document.getElementById('progFill').style.width = pct + '%';
+    }
+
+    document.querySelectorAll('.u-box input[type="file"]').forEach(function(input){
+      input.addEventListener('change', function(){
+        var key = input.getAttribute('data-ukey');
+        var file = input.files && input.files[0];
+        var box = document.getElementById('box-' + key);
+        if (!file) return;
+        var errBox = box.parentNode.querySelector('[data-uerr="' + key + '"]');
+
+        var okType = /^image\/(jpeg|jpg|png|webp)$/i.test(file.type);
+        if (!okType || file.size > 25 * 1024 * 1024) {
+          input.value = '';
+          toast('اختار صورة بصيغة JPG أو PNG (لو بصيغة HEIC من الآيفون اعملها سكرين شوت الأول).');
+          updateProgress();
+          return;
+        }
+
+        box.querySelector('.u-empty').innerHTML = '<div class="u-icon">⏳</div><b>جاري تجهيز الصورة…</b>';
+        box.classList.remove('bad');
+        if (errBox) errBox.classList.add('hidden');
+
+        compressToJpeg(file).then(function(res){
+          uploads[key] = res;
+          var labelText = IMAGE_META.filter(function(m){ return m.key === key; })[0].label;
+          box.querySelector('.u-empty').classList.add('hidden');
+          var prev = box.querySelector('.u-prev');
+          prev.classList.remove('hidden');
+          prev.innerHTML = '<img src="' + res.dataUrl + '" alt="معاينة ' + labelText + '">' +
+            '<div><strong>تم رفع الصورة ✓</strong><span>' + labelText + '</span>' +
+            '<span>الحجم بعد التحسين: ' + formatKB(res.size) + '</span><em>اضغط لتغيير الصورة</em></div>';
+          box.classList.add('done');
+          updateProgress();
+        }).catch(function(){
+          input.value = '';
+          box.querySelector('.u-empty').innerHTML = '<div class="u-icon">🖼️</div><b>اضغط لاختيار صورة</b><span>تعذّر قراءة الصورة، اختر صورة JPG/PNG واضحة</span>';
+          toast('تعذّر قراءة الصورة دي — جرّب تعمل سكرين شوت ليها وارفعها.');
+          updateProgress();
+        });
+      });
+    });
+
+    ['dName','dPhone','dGov','dZone','dExpiry'].forEach(function(id){
+      var el = document.getElementById(id);
+      el.addEventListener('input', function(){
+        el.classList.remove('invalid');
+        el.closest('.field').classList.remove('has-error');
+        updateProgress();
+      });
+      el.addEventListener('change', updateProgress);
+    });
+    document.getElementById('dPhone').addEventListener('blur', function(){
+      var cleaned = normalizePhone(this.value);
+      if (cleaned) this.value = cleaned;
+      updateProgress();
+    });
+    ['ckLic','ckPhone','ckZone','ckConsent'].forEach(function(id){
+      document.getElementById(id).addEventListener('change', updateProgress);
+    });
+
+    function validateDriverForm(){
+      var errors = [];
+      function setFieldErr(id, cond, msg){
+        var el = document.getElementById(id);
+        var f = el.closest('.field');
+        el.classList.toggle('invalid', !cond);
+        f.classList.toggle('has-error', !cond);
+        if (!cond) errors.push(msg);
+      }
+      var name = document.getElementById('dName').value.trim();
+      setFieldErr('dName', name.length >= 5 && name.split(/\s+/).length >= 2, 'اكتب الاسم بالكامل (ثنائي على الأقل زي البطاقة).');
+      var phone = normalizePhone(document.getElementById('dPhone').value);
+      document.getElementById('dPhone').value = phone;
+      setFieldErr('dPhone', /^01[0125]\d{8}$/.test(phone), 'رقم الهاتف غير صحيح — اكتب 11 رقم يبدأ بـ 010 أو 011 أو 012 أو 015.');
+      setFieldErr('dGov', document.getElementById('dGov').value !== '', 'اختر المحافظة.');
+      setFieldErr('dZone', document.getElementById('dZone').value.trim().length >= 3, 'اكتب الزون اللي حافظه وهتنزل فيه.');
+      var exp = document.getElementById('dExpiry').value;
+      setFieldErr('dExpiry', !!exp && exp >= todayISO(), 'الرخصة لازم تكون سارية — اكتب تاريخ صلاحية رخصة بعد تاريخ اليوم.');
+
+      IMAGE_META.forEach(function(m){
+        var has = !!uploads[m.key];
+        document.getElementById('box-' + m.key).classList.toggle('bad', !has);
+        var e = document.querySelector('[data-uerr="' + m.key + '"]');
+        if (e) e.classList.toggle('hidden', has);
+        if (!has) errors.push('ناقص: ' + m.label);
+      });
+
+      if (!document.getElementById('ckLic').checked) errors.push('أكّد إن الرخصة سارية وصور البطاقة والرخصة واضحة.');
+      if (!document.getElementById('ckPhone').checked) errors.push('أكّد إن رقمك شغال عليه واتساب ومكالمات.');
+      if (!document.getElementById('ckZone').checked) errors.push('أكّد إنك حافظ الزون اللي هتنزل فيه.');
+      if (!document.getElementById('ckConsent').checked) errors.push('لازم توافق على مراجعة البيانات والصور لإتمام التقديم.');
+
+      var alert = document.getElementById('driverAlert');
+      if (errors.length) {
+        alert.innerHTML = '⚠️ راجع الحاجات دي قبل الإرسال:<br>• ' + errors.join('<br>• ');
+        alert.classList.remove('hidden');
+        document.getElementById('apply').scrollIntoView({ behavior:'smooth', block:'start' });
+        return false;
+      }
+      alert.classList.add('hidden');
+      return true;
+    }
+
+    function getDriverDataObject(requestId){
+      return {
+        kind: 'driver',
+        requestId: requestId,
+        name: document.getElementById('dName').value.trim(),
+        phone: normalizePhone(document.getElementById('dPhone').value),
+        governorate: document.getElementById('dGov').value,
+        zone: document.getElementById('dZone').value.trim(),
+        vehicle: document.getElementById('dVehicle').value,
+        licenseExpiry: document.getElementById('dExpiry').value,
+        pageUrl: window.location.origin + window.location.pathname,
+        website: document.getElementById('d-website').value
+      };
+    }
+
+    function resetDriverForm(){
+      var f = document.getElementById('driverForm');
+      f.reset();
+      uploads = {};
+      IMAGE_META.forEach(function(m){
+        var box = document.getElementById('box-' + m.key);
+        box.classList.remove('done','bad');
+        box.querySelector('.u-prev').classList.add('hidden');
+        var empty = box.querySelector('.u-empty');
+        empty.classList.remove('hidden');
+        empty.innerHTML = '<div class="u-icon">' + (m.key === 'selfie' ? '🙂' : '🪪') + '</div><b>' + m.label + ' *</b><span>اضغط هنا لاختيار صورة واضحة</span>';
+      });
+      document.getElementById('driverSuccess').classList.add('hidden');
+      f.style.display = '';
+      updateProgress();
+    }
+    document.getElementById('newAppBtn').addEventListener('click', function(){
+      resetDriverForm();
+      document.getElementById('apply').scrollIntoView({ behavior:'smooth' });
+    });
+
+    function showDriverSuccess(ref){
+      document.getElementById('driverForm').style.display = 'none';
+      document.getElementById('successRef').textContent = 'رقم الطلب: ' + ref;
+      document.getElementById('driverSuccess').classList.remove('hidden');
+      document.getElementById('apply').scrollIntoView({ behavior:'smooth' });
+    }
+
+    document.getElementById('driverForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      if (!validateDriverForm()) return;
+
+      var now = new Date();
+      var ref = 'DRV-' + String(now.getFullYear()).slice(2) + String(now.getMonth()+1).padStart(2,'0') + String(now.getDate()).padStart(2,'0') + '-' + Math.floor(1000 + Math.random()*8999);
+      var data = getDriverDataObject(ref);
+
+      // Fallback if Apps Script not yet connected: use native share with actual images OR guided fallback
+      if (!CONFIG.appsScriptUrl) {
+        offerAlternativeDelivery(ref, data, IMAGE_META.map(function(m){
+          return { label: m.label, fileName: ref + '_' + m.label + '.jpg', blob: uploads[m.key].blob };
+        }), 'driver');
+        return;
+      }
+
+      var images = IMAGE_META.map(function(m){
+        return { key: m.key, label: m.label, dataUrl: uploads[m.key].dataUrl };
+      });
+      var payload = data;
+      payload.images = images;
+
+      var btn = document.getElementById('driverSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'جاري رفع البيانات والصور… متقفلش الصفحة ⏳';
+
+      submitToAppsScript(payload, function(){
+        btn.disabled = false;
+        btn.textContent = 'إرسال طلب الانضمام مع الصور 📨';
+        showDriverSuccess(ref);
+      }, function(){
+        btn.disabled = false;
+        btn.textContent = 'إرسال طلب الانضمام مع الصور 📨';
+        document.getElementById('driverAlert').innerHTML = '⚠️ الاتصال أخد وقت أطول من المعتاد. اتأكد إن النت شغال وجرب تضغط «إرسال» مرة تانية، أو ابعت طلبك بزر «مشاركة / واتساب» جمب الزرار.';
+        document.getElementById('driverAlert').classList.remove('hidden');
+      });
+    });
+
+    // Share button always available (native share with real image attachments on supported phones)
+    document.getElementById('driverShareBtn').addEventListener('click', function(){
+      var name = document.getElementById('dName').value.trim();
+      var phone = normalizePhone(document.getElementById('dPhone').value);
+      var zone = document.getElementById('dZone').value.trim();
+      if (name.length < 5 || !/^01[0125]\d{8}$/.test(phone) || zone.length < 3) {
+        toast('اكتب الاسم ورقم الموبايل الصحيح والزون الأول عشان تبعت طلبك.');
+        document.getElementById('dName').focus();
+        return;
+      }
+      var ref = 'DRV-' + Math.floor(100000 + Math.random()*899999);
+      var data = getDriverDataObject(ref);
+      var items = IMAGE_META.filter(function(m){ return uploads[m.key]; }).map(function(m){
+        return { label: m.label, fileName: ref + '_' + m.label + '.jpg', blob: uploads[m.key].blob };
+      });
+      offerAlternativeDelivery(ref, data, items, 'driver');
+    });
+
+    function buildSummaryText(data, kindLabel){
+      var lines = ['طلب جديد — ' + kindLabel + ' (DROO Delivery)', '────────────────────'];
+      if (data.name) lines.push('الاسم / النشاط: ' + data.name);
+      if (data.phone) lines.push('رقم الهاتف: ' + data.phone);
+      if (data.governorate) lines.push('المحافظة: ' + data.governorate);
+      if (data.zone) lines.push('الزون / المنطقة: ' + data.zone);
+      if (data.vehicle) lines.push('وسيلة التنقل: ' + data.vehicle);
+      if (data.licenseExpiry) lines.push('تاريخ انتهاء الرخصة: ' + data.licenseExpiry);
+      if (data.sector) lines.push('نوع النشاط: ' + data.sector);
+      if (data.area) lines.push('المنطقة: ' + data.area);
+      if (data.notes) lines.push('ملاحظات: ' + data.notes);
+      if (data.requestId) lines.push('رقم مرجعي: ' + data.requestId);
+      return lines.join('\n');
+    }
+
+    function offerAlternativeDelivery(ref, data, items, kind){
+      var summary = buildSummaryText(data, kind === 'driver' ? 'مندوب توصيل' : 'اشتراك منشأة');
+      var files = items.map(function(it){ return new File([it.blob], it.fileName, { type:'image/jpeg' }); });
+      var canShareFiles = false;
+      try { if (navigator.share && files.length && navigator.canShare) canShareFiles = navigator.canShare({ files: files }); } catch(e) {}
+
+      var buttons = [];
+      if (canShareFiles) {
+        buttons.push({
+          text: '📲 إرسال الطلب مع الصور مرفقة (واتساب / جيميل)',
+          onClick: function(){
+            // called directly on click so user activation is fresh
+            navigator.share({
+              title: 'طلب تقديم مندوب - DROO Delivery',
+              text: summary + '\n\nالصور الأربع المطلوبة مرفقة هنا.',
+              files: files
+            }).catch(function(){});
+          }
+        });
+      }
+      if (CONFIG.whatsapp) {
+        buttons.push({
+          text: '💬 فتح واتساب برسالة الطلب الجاهزة',
+          style: canShareFiles ? 'btn-dark' : 'btn-y',
+          onClick: function(){
+            window.open('https://wa.me/' + CONFIG.whatsapp.replace(/\D/g,'') + '?text=' + encodeURIComponent(summary + '\n\nسأرسل الصور المطلوبة الآن في هذه المحادثة.'), '_blank');
+          }
+        });
+      }
+      buttons.push({
+        text: '✉️ فتح الإيميل جاهز بالبيانات (وأرفق الصور)',
+        style: (canShareFiles || CONFIG.whatsapp) ? 'btn-dark' : 'btn-y',
+        onClick: function(){
+          var subject = kind === 'driver' ? ('طلب تقديم مندوب جديد - ' + data.name) : ('طلب اشتراك منشأة - ' + data.name);
+          var extra = kind === 'driver' ? '\n\n⚠️ من فضلك أرفق صورة البطاقة وصور الرخصة والصورة الشخصية هنا قبل الضغط على إرسال.' : '';
+          window.location.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(summary + extra);
+        }
+      });
+      if (kind === 'driver' && !canShareFiles) {
+        buttons.push({
+          text: '⬇️ تحميل صوري المرفوعة على الموبايل لإرفاقها',
+          style: 'btn-dark',
+          onClick: function(){
+            items.forEach(function(it, idx){
+              setTimeout(function(){
+                var a = document.createElement('a');
+                var url = URL.createObjectURL(it.blob);
+                a.href = url;
+                a.download = it.fileName;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(function(){ URL.revokeObjectURL(url); }, 10000);
+              }, idx * 650);
+            });
+          }
+        });
+      }
+      openInfoModal('إرسال الطلب والصور المطلوبة', summary, buttons);
+    }
+
+    // ================= PARTNER / BUSINESS SUBSCRIPTION MODAL =================
+    document.querySelectorAll('[data-open-partner]').forEach(function(b){
+      b.addEventListener('click', function(){
+        mobileNav.classList.remove('open');
+        document.getElementById('partnerSuccess').classList.add('hidden');
+        document.getElementById('partnerForm').style.display = '';
+        openModal('partnerModal');
+      });
+    });
+
+    document.getElementById('partnerForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      var name = document.getElementById('bName').value.trim();
+      var phone = normalizePhone(document.getElementById('bPhone').value);
+      document.getElementById('bPhone').value = phone;
+      var sector = document.getElementById('bSector').value;
+      var area = document.getElementById('bArea').value.trim();
+      var notes = document.getElementById('bNotes').value.trim();
+      var alert = document.getElementById('partnerAlert');
+
+      if (name.length < 2 || !/^01[0125]\d{8}$/.test(phone) || area.length < 2) {
+        alert.textContent = name.length < 2 ? 'اكتب اسم المنشأة.' : (!/^01[0125]\d{8}$/.test(phone) ? 'اكتب رقم موبايل مصري صحيح من 11 رقم.' : 'اكتب المحافظة والمنطقة.');
+        alert.classList.remove('hidden');
+        return;
+      }
+      alert.classList.add('hidden');
+
+      var data = { kind:'business', name:name, phone:phone, sector:sector, area:area, zone:area, notes:notes, website:document.getElementById('p-website').value };
+
+      if (!CONFIG.appsScriptUrl) {
+        offerAlternativeDelivery('', { name:name, phone:phone, sector:sector, area:area, notes:notes }, [], 'business');
+        return;
+      }
+
+      var btn = document.getElementById('partnerSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'جاري الإرسال…';
+      submitToAppsScript(data, function(){
+        btn.disabled = false;
+        btn.textContent = 'إرسال طلب الاشتراك 🚀';
+        document.getElementById('partnerForm').style.display = 'none';
+        document.getElementById('partnerSuccess').classList.remove('hidden');
+      }, function(){
+        btn.disabled = false;
+        btn.textContent = 'إرسال طلب الاشتراك 🚀';
+        alert.textContent = 'الاتصال أخد وقت طويل. اتأكد من الإنترنت وجرّب تاني.';
+        alert.classList.remove('hidden');
+      });
+    });
+    //]]>
+  </script>
+</body>
+</html>
