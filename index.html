@@ -392,61 +392,10 @@
 
   <!-- About -->
   <section class="sec center" id="story">
-<style>
-.st{max-width:420px;margin:24px auto 0;background:#13161c;border:1.5px solid rgba(255,212,0,.45);border-radius:26px;padding:20px}
-.st svg{width:200px;height:220px;margin:auto;display:block}
-#stText{min-height:120px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;margin:12px 0}
-#stBar{height:6px;background:#22252d;border-radius:9px;overflow:hidden}#stBar i{display:block;height:100%;width:0;background:#FFD400;transition:width .4s}
-#stPlay{margin-top:14px;background:#FFD400;color:#000;border:0;border-radius:14px;padding:12px 28px;font-weight:900;cursor:pointer}
-.talk #stMouth{animation:stTalk .35s infinite alternate;transform-origin:100px 118px}
-@keyframes stTalk{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
-</style>
 <div class="container">
 <h2 class="sec-title">حكاية <span class="y">DROO</span></h2>
-<div class="st" id="stBox">
-<svg viewBox="0 0 200 220" role="img" aria-label="مقدمة كرتونية">
-<path d="M45 100C35 20 165 20 155 100L165 165H35Z" fill="#3b2318"/>
-<path d="M40 220C45 160 70 148 100 148S155 160 160 220Z" fill="#FFD400"/>
-<rect x="88" y="125" width="24" height="30" rx="10" fill="#e9b48f"/>
-<ellipse cx="100" cy="90" rx="42" ry="48" fill="#f3c3a0"/>
-<path d="M58 82C60 30 140 30 142 82C120 75 105 62 98 50C90 68 75 78 58 82Z" fill="#3b2318"/>
-<circle cx="83" cy="92" r="5" fill="#222"/><circle cx="117" cy="92" r="5" fill="#222"/>
-<ellipse id="stMouth" cx="100" cy="118" rx="11" ry="7" fill="#a83a4a"/>
-<text x="100" y="195" text-anchor="middle" font-weight="900" font-size="22">DROO</text>
-</svg>
-<div id="stText" aria-live="polite">اضغط تشغيل وأنا أحكيلك حكايتنا 👋</div>
-<div id="stBar"><i></i></div>
-<button type="button" id="stPlay">▶ تشغيل</button>
-</div></div>
-<script>
-(function(){
-var L=["أهلاً بيكم في DROO Delivery!",
-"بقالنا أكتر من 3 سنين في السوق.",
-"اشتغلنا في المعادي وزهراء المعادي.",
-"وكمان شبين الكوم وقويسنا وبنها.",
-"وأكتوبر الجديدة والعاصمة الإدارية ودمياط الجديدة.",
-"بنوفر مناديب للمطاعم والصيدليات والبراندات.",
-"وبنوفر للمناديب فرص شغل. مستنيينكم!"];
-var box=document.getElementById('stBox'),t=document.getElementById('stText'),b=document.getElementById('stPlay'),bar=document.querySelector('#stBar i'),timer,on=false;
-function stop(){on=false;clearTimeout(timer);box.classList.remove('talk');b.textContent='▶ تشغيل';if(window.speechSynthesis)speechSynthesis.cancel();}
-function step(i){
- if(!on)return;
- if(i>=L.length){stop();return;}
- t.textContent=L[i];bar.style.width=((i+1)/L.length*100)+'%';
- timer=setTimeout(function(){step(i+1)},4000);
- if(window.speechSynthesis){
-  var v=speechSynthesis.getVoices().filter(function(x){return /^ar/i.test(x.lang)})[0];
-  if(v){clearTimeout(timer);var u=new SpeechSynthesisUtterance(L[i]);u.voice=v;u.lang=v.lang;
-   u.onend=u.onerror=function(){clearTimeout(timer);step(i+1)};
-   timer=setTimeout(function(){step(i+1)},9000);
-   u.onend=u.onerror=function(){if(!on)return;clearTimeout(timer);step(i+1)};
-   speechSynthesis.speak(u);}
- }
-}
-b.onclick=function(){if(on){stop();return;}on=true;b.textContent='⏹ إيقاف';box.classList.add('talk');step(0);};
-if(window.speechSynthesis)speechSynthesis.getVoices();
-})();
-</script>
+<video src="droo.mp4" autoplay muted loop playsinline controls preload="metadata" style="display:block;margin:24px auto 0;width:100%;max-width:340px;border-radius:22px;background:#000"></video>
+</div>
 </section>
 
 <section class="sec sec-alt" id="about">
