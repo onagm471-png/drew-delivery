@@ -292,6 +292,20 @@
       .ticker-track{animation:none}
     }
   </style>
+<style>
+.themes{display:flex;gap:4px;direction:ltr}
+.themes button{width:30px;height:30px;flex:none;border-radius:10px;border:1px solid rgba(255,212,0,.4);background:transparent;cursor:pointer;font-size:1rem;padding:0}
+.themes button[aria-pressed="true"]{background:#FFD400}
+html.light{filter:invert(1) hue-rotate(180deg);background:#08090b}
+html.light img,html.light video,html.light iframe,html.light .brand-logo svg,html.light .themes{filter:invert(1) hue-rotate(180deg)}
+html.light .aud-card:not(.for-drv),html.light .ticker,html.light .btn-y{filter:invert(1) hue-rotate(180deg)}
+html.light .brand-logo{background:#f7f7f7;border-radius:12px}
+@media(max-width:420px){.site-header .brand-logo{width:120px !important}.themes{gap:3px}}
+html.snowy{--bg:#0b1b30;--bg2:#10253f;--card:#17304f;--card2:#1d3a5e;--line:rgba(190,225,255,.25)}
+html.snowy .site-header{background:rgba(11,27,48,.9)}
+.flake{position:fixed;top:0;left:0;z-index:9999;pointer-events:none;color:#fff;line-height:1;text-shadow:0 0 6px rgba(180,220,255,.8)}
+html.light .flake{color:#4a9be8;text-shadow:none}
+</style>
 </head>
 <body>
 
@@ -315,6 +329,7 @@
         <a href="#apply" class="btn btn-y btn-sm">قدّم كمندوب</a>
       </div>
 
+      <div class="themes" role="group" aria-label="شكل الصفحة"><button type="button" data-th="dark" aria-label="سوداء">🌙</button><button type="button" data-th="light" aria-label="بيضاء">☀️</button><button type="button" data-th="snowy" aria-label="ثلجية">❄️</button></div>
       <button type="button" class="menu-btn" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobileNav">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
@@ -1793,5 +1808,31 @@
     });
     //]]>
   </script>
+<script>
+(function(){
+var root=document.documentElement,btns=document.querySelectorAll('.themes button'),loop;
+function flake(x,y,dy,ms){
+ var f=document.createElement('span');f.className='flake';f.textContent='❄';f.style.fontSize=(10+Math.random()*16)+'px';document.body.appendChild(f);
+ var dx=(Math.random()-.5)*120;
+ var a=f.animate([{transform:'translate('+x+'px,'+y+'px)',opacity:1},{transform:'translate('+(x+dx)+'px,'+(y+dy)+'px) rotate(360deg)',opacity:0}],{duration:ms,easing:'ease-in'});
+ a.onfinish=function(){f.remove()};
+}
+function set(t){
+ root.classList.remove('light','snowy');if(t!=='dark')root.classList.add(t);
+ btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.th===t)});
+ clearInterval(loop);
+ if(t==='snowy')loop=setInterval(function(){flake(Math.random()*(innerWidth-30),-20,innerHeight,5000)},220);
+ try{localStorage.setItem('drooTheme',t)}catch(e){}
+}
+btns.forEach(function(b){b.onclick=function(){set(b.dataset.th)}});
+document.addEventListener('click',function(e){
+ if(!e.clientX&&!e.clientY)return;
+ if(document.querySelectorAll('.flake').length>120)return;
+ for(var i=0;i<14;i++)flake(e.clientX+(Math.random()-.5)*60-10,e.clientY-10,120+Math.random()*220,1200+Math.random()*1000);
+},true);
+var t='dark';try{t=localStorage.getItem('drooTheme')||'dark'}catch(e){}
+set(['dark','light','snowy'].indexOf(t)<0?'dark':t);
+})();
+</script>
 </body>
 </html>
